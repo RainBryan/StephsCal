@@ -1,0 +1,398 @@
+/* StephsCal canvas + widget styles. Widget colors come from theme classes;
+   per-user values arrive as CSS variables set on each .widget (see WidgetFrame). */
+
+:root {
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color-scheme: light dark;
+  -webkit-font-smoothing: antialiased;
+  --ui-bg: rgba(32, 32, 34, 0.86);
+  --ui-border: rgba(255, 255, 255, 0.1);
+  --ui-text: #f3f3f3;
+  --ui-muted: #a6a6a6;
+  --ui-accent: #7d9ef0;
+  --ui-solid: #202023;
+  --ui-fill: rgba(255, 255, 255, 0.06);
+  --ui-fill-hover: rgba(255, 255, 255, 0.11);
+  --ui-on-accent: #10131a;
+  --ui-scheme: dark;
+}
+
+/* The widget editor, event popovers and pinned cards follow the app theme
+   (Settings -> Settings -> App theme): dark by default, this when light. */
+:root[data-theme="light"] {
+  --ui-bg: rgba(249, 249, 251, 0.9);
+  --ui-border: rgba(0, 0, 0, 0.1);
+  --ui-text: #1b1b1f;
+  --ui-muted: #5f6068;
+  --ui-accent: #3a6fd8;
+  --ui-solid: #f9f9fb;
+  --ui-fill: rgba(0, 0, 0, 0.045);
+  --ui-fill-hover: rgba(0, 0, 0, 0.08);
+  --ui-on-accent: #ffffff;
+  --ui-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+}
+
+.wallpaper {
+  position: absolute;
+  inset: 0;
+}
+
+.edit-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.28);
+  animation: fade-in 160ms ease-out;
+}
+
+.widget-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---- Widget frame ------------------------------------------------------ */
+
+.widget {
+  --text: #f2f2f7;
+  --muted: #8e8e93;
+  --surface: 28, 28, 30;
+  --fs: 1px;
+  position: absolute;
+  pointer-events: auto;
+  border-radius: var(--radius);
+  color: var(--text);
+  background: rgba(var(--surface), var(--bg-alpha));
+  box-shadow: var(--shadow, none);
+  overflow: hidden;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+/* The background tint (Appearance -> Background color, or the widget's Look panel). */
+.widget[data-tint],
+.combo-card[data-tint] {
+  background-image: linear-gradient(var(--tint), var(--tint));
+}
+
+/* Over liquid glass the tint is its own layer, above the glass and below the content. */
+.glass-tint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--glass-color, transparent);
+  pointer-events: none;
+}
+
+.widget-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.widget-body > * {
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- Themes ---- */
+
+.theme-dark {
+  --surface: 28, 28, 30;
+}
+
+.theme-midnight {
+  --surface: 17, 24, 42;
+  --text: #eef2ff;
+  --muted: #8f9cc0;
+}
+
+.theme-glass {
+  --surface: 255, 255, 255;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.74);
+  background: rgba(var(--surface), calc(var(--bg-alpha) * 0.24));
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* Liquid glass (widgets/glass/LiquidGlass.tsx) draws its own bent wallpaper and rim. */
+.theme-glass.is-liquid {
+  background: transparent;
+  border-color: transparent;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.liquid-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+canvas.liquid-glass {
+  display: block;
+  inset: auto;
+  left: 0;
+  top: 0;
+}
+
+.liquid-glass-rim {
+  position: absolute;
+  inset: 0;
+}
+
+.theme-frost {
+  --surface: 246, 248, 252;
+  --text: #1b1f27;
+  --muted: #4f5664;
+  background: rgba(var(--surface), calc(var(--bg-alpha) * 0.72));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.theme-paper {
+  --surface: 251, 248, 241;
+  --text: #2c2c2a;
+  --muted: #6b6a65;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.theme-minimal {
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.8);
+  background: transparent;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: light) {
+  .theme-system {
+    --surface: 251, 248, 241;
+    --text: #2c2c2a;
+    --muted: #6b6a65;
+  }
+}
+
+/* Border setting: theme default, none, or a custom color. */
+.widget[data-border="none"] {
+  border: none;
+}
+
+.widget[data-border="custom"] {
+  border: 1px solid var(--border-color);
+}
+
+.widget.is-editing {
+  cursor: grab;
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.55),
+    0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Minimal has no background; give it a faint fill while editing so it's easy to grab. */
+.widget.is-editing.theme-minimal {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.widget.is-editing.is-locked {
+  cursor: default;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+}
+
+.widget.is-dragging {
+  cursor: grabbing;
+  transform: scale(1.02);
+  transition: none;
+  z-index: 10;
+}
+
+.widget-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+
+/* ---- Edit toolbar ------------------------------------------------------ */
+
+/* Bottom of the screen, above the taskbar: widgets usually live at the top. */
+.toolbar-wrap {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  animation: drop-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 100;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 14px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  backdrop-filter: blur(30px) saturate(1.5);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  color: var(--ui-text);
+  white-space: nowrap;
+}
+
+.toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.toolbar-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--ui-border);
+}
+
+.toolbar-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #e6e6e6;
+  font-size: 12px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px solid #9a9a9a;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cfcfcf;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.toggle input:checked + .switch {
+  background: var(--ui-accent);
+  border-color: var(--ui-accent);
+}
+
+.toggle input:checked + .switch::after {
+  transform: translateX(16px);
+  background: var(--ui-on-accent);
+}
+
+.toggle input:focus-visible + .switch,
+.select:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--ui-text);
+  outline-offset: 2px;
+}
+
+.select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-fill);
+  color: var(--ui-text);
+  font: inherit;
+}
+
+.select:disabled {
+  opacity: 0.45;
+}
+
+.btn-primary {
+  height: 32px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+

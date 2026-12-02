@@ -1,0 +1,162 @@
+/* #13 Combo widget and its edit-mode builder. */
+
+.combo {
+  display: grid;
+  gap: var(--gap);
+  min-height: 0;
+  min-width: 0;
+}
+
+.combo-slot,
+.combo-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.combo-slot > *,
+.combo-card > * {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Separate cards: the frame disappears and each slot is its own card,
+   spaced on the same grid as standalone widgets. */
+.combo.separate {
+  gap: 16px;
+}
+
+.widget-body:has(> .combo.separate) {
+  padding: 0;
+}
+
+.widget:has(.combo.separate) {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Defaults with zero specificity so a slot's theme-* class always wins. */
+:where(.combo-card) {
+  --text: #f2f2f7;
+  --muted: #8e8e93;
+  --surface: 28, 28, 30;
+  /* Here, not below, so themes with their own background (Glass, Frost) win. */
+  background: rgba(var(--surface), var(--bg-alpha));
+}
+
+.combo-card {
+  color: var(--text);
+  border-radius: var(--radius-inner, 22px);
+  box-shadow: var(--shadow, none);
+  padding: 15px 16px;
+  overflow: hidden;
+}
+
+.combo-card[data-density="compact"] {
+  padding: 11px 12px;
+}
+
+.combo-card[data-border="none"] {
+  border: none;
+}
+
+.combo-card[data-border="custom"] {
+  border: 1px solid var(--border-color);
+}
+
+/* ---- Builder ---- */
+
+.combo-builder {
+  width: 320px;
+}
+
+.seg.wide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.seg.wide button {
+  font-size: 12px;
+}
+
+.slot-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slot-item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) repeat(3, 28px);
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.slot-item.dragging {
+  opacity: 0.4;
+}
+
+.slot-item .ui-select {
+  height: 28px;
+  font-size: 12.5px;
+  min-width: 0;
+  width: 100%;
+}
+
+.slot-item .slot-theme {
+  grid-column: 2 / -1;
+}
+
+.slot-item .bar-btn {
+  height: 28px;
+  min-width: 28px;
+  font-size: 14px;
+}
+
+.slot-item .bar-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.drag-handle {
+  cursor: grab;
+  color: var(--ui-muted);
+  font-size: 11px;
+  letter-spacing: -2px;
+  text-align: center;
+}
+
+.builder-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.op-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+/* ---- Gallery combo card ---- */
+
+.gallery-item.featured {
+  border-color: rgba(125, 158, 240, 0.45);
+}
+
+.ui-select.gi-select {
+  height: 28px;
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+}

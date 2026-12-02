@@ -1,0 +1,841 @@
+/* Edit-mode controls: selected widget bar, options popover, widget gallery. */
+
+.widget.is-selected {
+  box-shadow:
+    0 0 0 2px var(--ui-accent),
+    0 10px 32px rgba(0, 0, 0, 0.4);
+  overflow: visible;
+  z-index: 120; /* above the edit toolbar (100), below the gallery (200) */
+}
+
+.widget.is-selected .widget-body {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.widget-bar {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: var(--ui-text);
+  white-space: nowrap;
+  z-index: 20;
+  text-shadow: none;
+  cursor: default;
+  animation: fade-in 120ms ease-out;
+}
+
+.widget-bar.below {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+
+.seg {
+  display: flex;
+  background: var(--ui-fill);
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.seg button {
+  min-width: 28px;
+  height: 26px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg button.on {
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+}
+
+.bar-btn {
+  height: 30px;
+  min-width: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.bar-btn:hover,
+.bar-btn.on {
+  background: var(--ui-fill-hover);
+}
+
+.bar-btn.danger {
+  background: #c42b1c;
+  color: #fff;
+}
+
+.bar-btn.wide {
+  padding: 0 10px;
+}
+
+.options-panel {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 240px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 12px;
+  background: var(--ui-bg);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  color: var(--ui-text);
+  z-index: 25;
+  text-shadow: none;
+  cursor: default;
+  user-select: text;
+}
+
+.op-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+.op-field .ui-select {
+  width: 100%;
+}
+
+.op-field .text {
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-fill);
+  color: var(--ui-text);
+  font: inherit;
+  font-size: 13px;
+  padding: 0 8px;
+  color-scheme: var(--ui-scheme);
+}
+
+.options-panel.left {
+  left: auto;
+  right: calc(100% + 12px);
+}
+
+.options-panel.up {
+  top: auto;
+  bottom: 0;
+}
+
+/* A row (as wide as the screen): the panel opens in the middle, above or below the bar. */
+.options-panel.center {
+  left: 50%;
+  right: auto;
+  top: auto;
+  bottom: calc(100% + 52px);
+  transform: translateX(-50%);
+  max-height: min(460px, calc(100vh - 140px));
+}
+
+.options-panel.center.below {
+  bottom: auto;
+  top: calc(100% + 52px);
+}
+
+/* A selected row stays under the edit toolbar (100), or it would cover Done and Add widget. */
+.widget.is-row.is-selected {
+  z-index: 90;
+}
+
+.bar-btn.wide {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+}
+
+.btn-primary.small {
+  height: 28px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  align-self: flex-end;
+}
+
+.btn-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  background: var(--ui-fill);
+  color: var(--ui-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-tool:hover {
+  background: var(--ui-fill-hover);
+}
+
+.btn-ghost {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--ui-fill-hover);
+  color: var(--ui-text);
+}
+
+/* ---- Gallery ---------------------------------------------------------- */
+
+.gallery-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  animation: fade-in 140ms ease-out;
+}
+
+.gallery {
+  width: min(980px, calc(100vw - 80px));
+  max-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--ui-solid);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  color: var(--ui-text);
+  backdrop-filter: blur(30px);
+}
+
+.gallery-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 8px 24px;
+}
+
+.gallery-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+  padding: 8px 20px 22px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.gallery-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--ui-fill);
+  border: 1px solid var(--ui-fill);
+}
+
+.gi-preview {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #3b5f86, #1c2c40);
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.widget.preview {
+  pointer-events: none;
+}
+
+.gi-name {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.gi-desc {
+  color: var(--ui-muted);
+  font-size: 12px;
+  min-height: 2.6em;
+}
+
+.gi-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.gi-actions .btn-primary.small {
+  margin-left: auto;
+}
+
+.widget-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ui-accent);
+  color: var(--ui-on-accent);
+  z-index: 3;
+}
+
+/* ---- Interactive widgets ---- */
+
+[data-clickable] {
+  cursor: pointer;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+[data-clickable]:hover {
+  filter: brightness(1.1);
+}
+
+[data-clickable]:active {
+  transform: scale(0.98);
+}
+
+.agenda-list.scrollable::-webkit-scrollbar {
+  width: 5px;
+}
+
+.agenda-list.scrollable::-webkit-scrollbar-button {
+  display: none;
+}
+
+.agenda-list.scrollable::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+.agenda-list.scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  mask-image: none;
+}
+
+.month-nav {
+  float: right;
+  display: inline-flex;
+  gap: 2px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mn-btn {
+  height: 18px;
+  min-width: 18px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: calc(var(--fs) * 13);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mn-btn:hover {
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+  color: var(--text);
+}
+
+.mn-btn.today-btn {
+  font-size: calc(var(--fs) * 10);
+  font-weight: 600;
+  color: var(--accent-ink, var(--accent));
+}
+
+.caption:has(.month-nav) {
+  overflow: visible;
+}
+
+.event-popover {
+  position: absolute;
+  z-index: 300;
+  padding: 14px 16px 16px;
+  border-radius: 14px;
+  background: var(--ui-solid);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+  color: var(--ui-text);
+  user-select: text;
+  animation: fade-in 120ms ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ep-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ui-muted);
+}
+
+.ep-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.ep-cal {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ep-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--ui-muted);
+  font-size: 18px;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ep-icon:hover {
+  background: var(--ui-fill-hover);
+  color: var(--ui-text);
+}
+
+.ep-pin.on {
+  color: var(--ui-text);
+}
+
+/* Long titles: two lines, then an ellipsis (the full title is the tooltip). */
+.ep-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.ep-status {
+  margin-top: -4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ui-muted);
+}
+
+.ep-error {
+  font-size: 12px;
+  color: #ff9a8f;
+}
+
+/* Pinned to the desktop: draggable, and the buttons only show on hover. */
+.pinned-card {
+  cursor: grab;
+  user-select: none;
+  animation: none;
+}
+
+.pinned-card.dragging {
+  cursor: grabbing;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+.pinned-card .ep-desc {
+  cursor: auto;
+  user-select: text;
+}
+
+.pinned-card .ep-icon,
+.pinned-card .ep-open {
+  transition: opacity 0.15s;
+}
+
+.pinned-card:not(:hover):not(.dragging) .ep-icon,
+.pinned-card:not(:hover):not(.dragging) .ep-open {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ep-when,
+.ep-location {
+  font-size: 13px;
+  color: #d0d0d6;
+}
+
+.ep-desc {
+  font-size: 12.5px;
+  color: var(--ui-muted);
+  white-space: pre-wrap;
+  max-height: 140px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-top: 1px solid var(--ui-border);
+  padding-top: 8px;
+  margin-top: 2px;
+}
+
+.ep-open {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+/* ---- Alignment ---------------------------------------------------------- */
+
+/* Smart guide lines while dragging. */
+.align-guide {
+  position: fixed;
+  z-index: 250;
+  pointer-events: none;
+  background: #ff5fa2;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.4);
+}
+
+.align-guide.x {
+  width: 1px;
+}
+
+.align-guide.y {
+  height: 1px;
+}
+
+/* Position buttons: a 3x3 picker under (or over) the selected widget's bar. */
+.position-picker {
+  position: absolute;
+  z-index: 60;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(100% + 52px);
+  display: grid;
+  grid-template-columns: repeat(3, 30px);
+  gap: 4px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--ui-solid);
+  border: 1px solid var(--ui-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.position-picker.below {
+  bottom: auto;
+  top: calc(100% + 52px);
+}
+
+.pp-cell {
+  position: relative;
+  width: 30px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-fill);
+  cursor: pointer;
+}
+
+.pp-cell:hover {
+  background: var(--ui-fill-hover);
+}
+
+/* A small block showing where in the screen the widget goes. */
+.pp-cell span {
+  position: absolute;
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--ui-text);
+}
+
+.pp-top-left span { left: 3px; top: 3px; }
+.pp-top span { left: 9px; top: 3px; }
+.pp-top-right span { right: 3px; top: 3px; }
+.pp-left span { left: 3px; top: 7px; }
+.pp-center span { left: 9px; top: 7px; }
+.pp-right span { right: 3px; top: 7px; }
+.pp-bottom-left span { left: 3px; bottom: 3px; }
+.pp-bottom span { left: 9px; bottom: 3px; }
+.pp-bottom-right span { right: 3px; bottom: 3px; }
+
+/* Photo frame: folder option. */
+.op-folder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.op-folder-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ui-muted);
+}
+
+/* ---- Look panel (font, frame, picture, stickers) ---- */
+.look-panel {
+  width: 300px;
+}
+
+.look-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.look-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.look-swatch.on {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.look-picture {
+  height: 72px;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--ui-border);
+}
+
+.look-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.look-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.look-slider input {
+  width: 100%;
+  accent-color: var(--ui-accent);
+}
+
+.look-error {
+  margin: 0;
+  color: #ff8a80;
+  font-size: 12px;
+}
+
+.look-sticker-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.look-sticker,
+.look-sticker-pick span {
+  display: block;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+}
+
+.look-sticker-grid {
+  display: grid;
+  /* As many columns as fit, never wider than the panel. */
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+  max-height: 180px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.look-sticker-pick {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: var(--ui-fill);
+  cursor: pointer;
+  padding: 0;
+}
+
+.look-sticker-pick:hover {
+  border-color: var(--ui-accent);
+}
+
+/* Frames and stickers reach past the edges: keep the bar and position buttons clear of them. */
+.widget.has-decor > .widget-bar {
+  bottom: calc(100% + 36px);
+}
+
+.widget.has-decor > .widget-bar.below {
+  bottom: auto;
+  top: calc(100% + 36px);
+}
+
+.widget.has-decor > .position-picker {
+  bottom: calc(100% + 78px);
+}
+
+.widget.has-decor > .position-picker.below {
+  bottom: auto;
+  top: calc(100% + 78px);
+}
+
+.look-edges {
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+.look-edges button {
+  padding: 0 8px;
+}
+
+/* ---- Sticker picker (Look panel, Sticker widget) ---- */
+.sticker-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sticker-picker-head {
+  font-size: 11px;
+  color: var(--ui-muted);
+  margin-top: 2px;
+}
+
+.look-sticker-pick.on {
+  border-color: var(--ui-accent);
+  background: var(--ui-fill-hover);
+}
+
+.look-sticker-pick.add {
+  font-size: 18px;
+  color: var(--ui-muted);
+  border: 1px dashed var(--ui-border);
+}
+
+.my-sticker {
+  position: relative;
+}
+
+.my-sticker .look-sticker-pick {
+  width: 100%;
+}
+
+.my-sticker-remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(20, 20, 30, 0.85);
+  color: #fff;
+  font-size: 11px;
+  line-height: 16px;
+  cursor: pointer;
+  display: none;
+}
+
+.my-sticker:hover .my-sticker-remove,
+.my-sticker-remove.confirm,
+.my-sticker-remove:focus-visible {
+  display: block;
+}
+
+.my-sticker-remove.confirm {
+  background: #d9534f;
+}
+
+.look-sticker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.look-slider b {
+  font-weight: 600;
+  color: var(--ui-text);
+}
+
+/* A color picker swatch in the Look panel (the widget's own background color). */
+.look-swatch.custom {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(#e66, #eb5, #6c6, #5be, #a7e, #e66);
+}
+
+.look-swatch.custom input {
+  position: absolute;
+  inset: -4px;
+  opacity: 0;
+  cursor: pointer;
+}

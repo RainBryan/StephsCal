@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Simplified for the 16-32 px tray: baby blue page with a baby pink heart (white outline keeps it visible). -->
+  <rect x="4" y="6" width="56" height="54" rx="14" fill="#5fbcee"/>
+  <rect x="17" y="2" width="6" height="12" rx="3" fill="#eef3fb"/>
+  <rect x="41" y="2" width="6" height="12" rx="3" fill="#eef3fb"/>
+  <path d="M32 52c-11-7-17-13-17-20a8.5 8.5 0 0 1 17-3 8.5 8.5 0 0 1 17 3c0 7-6 13-17 20Z" fill="#f584b0" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,61 @@
+# Changelog
+
+## Unreleased
+
+## 0.9.0 (beta), 2026-12-02
+
+The first public release.
+
+### Calendars
+
+- Google Calendar and Outlook through their iCal links, plus any other iCal (.ics) link
+- Links are kept in Windows Credential Manager; events are cached on your PC, encrypted, so widgets work offline
+- Refreshes every 5, 15, 30 or 60 minutes (each calendar can have its own) and right after your PC wakes
+- Recurring events, moved and cancelled occurrences, all-day events and time zones, including Outlook's Windows zone names
+- Holidays built in: your country's public holidays for 230+ countries, with or without observances, plus optional Christian, Hindu, Jewish, Muslim and Orthodox holidays
+- Points out links that only share when you're busy, and how to get event names instead
+- A setup guide that walks you through getting your calendar link from Google or Outlook
+
+### Widgets
+
+- 17 widgets in small, medium, tall and large sizes: month, month + next event, two months, week strip, week view, upcoming, today timeline, up next, clock + next event, big date, countdown, free time, birthdays, next holiday, days together, photo frame and a pet
+- Combo widgets: up to 4 widgets in one, side by side, stacked or as a grid, as one card or separate cards with their own styles, with 7 presets
+- Interactive widgets: click an event for its details and open it in Google Calendar or Outlook, page through months, scroll lists. Pin an event's card to the desktop; it goes away when the event ends
+- Pets: a pixel-art panda, otter, cat, Yorkie or Chihuahua with its own habits. It wanders, naps and plays, follows your pointer for a while, waves when clicked, jumps when an error popup appears in any app, and showers hearts when rubbed
+- A Sticker widget for a cute sticker on its own
+
+### Look
+
+- 8 themes: Glass, Frost, Dark, Midnight, Paper, Solid color, Minimal and Match Windows
+- Accent color, opacity, roundness, border, shadow, font, text color and size, number weight, event style, today marker, week numbers, weekend highlight, spacing and more, with a live preview
+- Four glass styles: Classic, SVG liquid glass, Shader liquid glass and Clear shader glass, with Bend, Frost, Color fringe, Shine and Edge thickness sliders. Over Wallpaper Engine or Lively, glass turns into clear glass so the moving wallpaper shows through
+- Color tint: make every widget's background pink, black, red or any color, on any theme, with a strength slider. A widget can follow it, skip it or have its own
+- 12 ready-made themes (Appearance -> More themes): Taped paper, Notebook, Strawberry milk, Cloud nine, Lavender dream, Mint choco, Peach soda, Bubblegum, Sakura, Lemonade, Starry night and Retro terminal. Picking one adds a copy to your themes to change as you like
+- Your own themes: pick the built-in theme underneath, the background, text, accent and border colors, and add CSS for anything else (Apply or Ctrl+Enter). Export a theme to share it and import one from a file. Theme CSS can't load anything from the internet
+- Each widget can have its own look: ribbon and lace frames, a picture behind it, pixel stickers or your own pictures as stickers, and its own font
+- 30+ fonts built in, so nothing is downloaded
+
+### On your desktop
+
+- Widgets live behind your desktop icons, or float just above the wallpaper. Works with Wallpaper Engine and Lively. If placing them behind the icons fails, StephsCal floats them instead and says why
+- Edit mode (Ctrl+Alt+W or the tray): drag widgets, snap to a grid, smart alignment guides, nine one-click positions, arrow-key nudging and locking
+- Multiple monitors; widgets keep their proportions on laptops, vertical, ultrawide and 4K screens
+- Rests while an app is full screen, while windows cover the desktop, while you're away or the PC is locked, and on battery saver
+- Light on your PC: all windows share one page process, it runs in Windows' efficiency mode, and Low, Medium and High performance settings decide how often it does anything in the background
+- A background app: never on the taskbar or in Alt+Tab
+
+### Settings window
+
+- Calendars, Widgets (with a map of your displays), Appearance, Profiles (save, apply, export and import layouts, never with calendar links) and Settings
+- Dark or light, or match Windows
+- 10 languages: English, Spanish, Portuguese (Brazil), Chinese (Simplified), Hindi, French, German, Japanese, Russian and Indonesian, for everything you read, including the tray menu, notifications and the installer. Follows Windows' language until you pick one
+
+### Install and updates
+
+- Per-user installer; no admin rights needed
+- Starts the moment you sign in to Windows (a sign-in task, removed again when you uninstall)
+- Signed updates from GitHub Releases. StephsCal lets you know when there's a new version and only installs it when you say so, unless you turn on "Install updates automatically"
+
+### Privacy
+
+- No accounts, ads, analytics, tracking or crash reporting. StephsCal only goes online to download your calendars, the holiday calendars you chose, and to check for updates. See PRIVACY.md

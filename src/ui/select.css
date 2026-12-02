@@ -1,0 +1,226 @@
+/* Custom dropdown (src/ui/Select.tsx). Two tones: "settings" follows the
+   system light/dark theme; "canvas" is the edit-mode style, dark unless the app theme is light. */
+
+.ui-select {
+  --sel-bg: rgba(255, 255, 255, 0.85);
+  --sel-border: rgba(0, 0, 0, 0.14);
+  --sel-text: #1b1b1f;
+  --sel-hover: rgba(0, 0, 0, 0.04);
+  --sel-focus: #3a6fd8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--sel-border);
+  border-bottom-width: 2px;
+  background: var(--sel-bg);
+  color: var(--sel-text);
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ui-select:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--sel-bg) 85%, var(--sel-text) 6%);
+}
+
+.ui-select:focus-visible {
+  outline: 2px solid var(--sel-focus);
+  outline-offset: 1px;
+}
+
+.ui-select.open {
+  border-bottom-color: var(--sel-focus);
+}
+
+.ui-select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ui-select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ui-select-chevron {
+  flex: none;
+  opacity: 0.7;
+  transition: transform 140ms ease;
+}
+
+.ui-select.open .ui-select-chevron {
+  transform: rotate(180deg);
+}
+
+/* ---- List ---- */
+
+.ui-select-list {
+  --sel-pop: #fbfbfb;
+  --sel-pop-border: rgba(0, 0, 0, 0.1);
+  --sel-text: #1b1b1f;
+  --sel-muted: #5f6068;
+  --sel-active: rgba(0, 0, 0, 0.06);
+  --sel-accent: #3a6fd8;
+  position: fixed;
+  z-index: 10000;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--sel-pop-border);
+  background: var(--sel-pop);
+  color: var(--sel-text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  animation: sel-in 110ms ease-out;
+  user-select: none;
+}
+
+.ui-select-list.up {
+  animation-name: sel-in-up;
+}
+
+.ui-select-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px 0 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ui-select-list li.active {
+  background: var(--sel-active);
+}
+
+.ui-select-list li.selected {
+  font-weight: 600;
+}
+
+.ui-select-list .check {
+  width: 16px;
+  text-align: center;
+  color: var(--sel-accent);
+  font-size: 12px;
+}
+
+.ui-select-list .hint {
+  margin-left: auto;
+  padding-left: 16px;
+  color: var(--sel-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@keyframes sel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sel-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ---- Dark: the app theme for settings, always for canvas ---- */
+
+:root[data-theme="dark"] .ui-select.tone-settings {
+    --sel-bg: rgba(255, 255, 255, 0.06);
+    --sel-border: rgba(255, 255, 255, 0.14);
+    --sel-text: #f3f3f5;
+    --sel-focus: #7d9ef0;
+  }
+
+:root[data-theme="dark"] .ui-select-list.tone-settings {
+    --sel-pop: #2b2b2f;
+    --sel-pop-border: rgba(255, 255, 255, 0.1);
+    --sel-text: #f3f3f5;
+    --sel-muted: #a9aab3;
+    --sel-active: rgba(255, 255, 255, 0.08);
+    --sel-accent: #7d9ef0;
+  }
+
+
+.ui-select.tone-canvas {
+  --sel-bg: rgba(255, 255, 255, 0.06);
+  --sel-border: rgba(255, 255, 255, 0.12);
+  --sel-text: #f3f3f3;
+  --sel-focus: #7d9ef0;
+  height: 30px;
+  border-bottom-width: 1px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.ui-select-list.tone-canvas {
+  --sel-pop: #2a2a2e;
+  --sel-pop-border: rgba(255, 255, 255, 0.1);
+  --sel-text: #f3f3f3;
+  --sel-muted: #a6a6a6;
+  --sel-active: rgba(255, 255, 255, 0.09);
+  --sel-accent: #7d9ef0;
+  font-size: 13px;
+}
+
+:root[data-theme="light"] .ui-select.tone-canvas {
+  --sel-bg: rgba(255, 255, 255, 0.85);
+  --sel-border: rgba(0, 0, 0, 0.14);
+  --sel-text: #1b1b1f;
+  --sel-focus: #3a6fd8;
+}
+
+:root[data-theme="light"] .ui-select-list.tone-canvas {
+  --sel-pop: #fbfbfb;
+  --sel-pop-border: rgba(0, 0, 0, 0.1);
+  --sel-text: #1b1b1f;
+  --sel-muted: #5f6068;
+  --sel-active: rgba(0, 0, 0, 0.06);
+  --sel-accent: #3a6fd8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-select-list {
+    animation: none;
+  }
+}
+
+/* A group heading above the first option of each group (e.g. fonts: Windows, Popular, Cute). */
+.ui-select-list li[data-group] {
+  position: relative;
+  margin-top: 26px;
+}
+
+.ui-select-list li[data-group]:first-child {
+  margin-top: 22px;
+}
+
+.ui-select-list li[data-group]::before {
+  content: attr(data-group);
+  position: absolute;
+  left: 10px;
+  top: -20px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  pointer-events: none;
+}

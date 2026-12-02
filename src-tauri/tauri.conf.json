@@ -1,0 +1,68 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "StephsCal",
+  "version": "0.9.0",
+  "identifier": "com.stephscal.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' asset: http://wallpaper.localhost http://photo.localhost http://wpicture.localhost data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost",
+      "devCsp": "default-src 'self'; img-src 'self' asset: http://wallpaper.localhost http://photo.localhost http://wpicture.localhost data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost ws://localhost:1420"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "publisher": "StephsCal contributors",
+    "shortDescription": "Calendar widgets for your Windows desktop",
+    "copyright": "MIT License",
+    "category": "Productivity",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "./windows/hooks.nsh",
+        "installerIcon": "icons/icon.ico",
+        "startMenuFolder": "StephsCal",
+        "displayLanguageSelector": false,
+        "languages": ["English", "Spanish", "PortugueseBR", "SimpChinese", "Hindi", "French", "German", "Japanese", "Russian", "Indonesian"],
+        "customLanguageFiles": {
+          "Hindi": "./windows/languages/Hindi.nsh",
+          "Indonesian": "./windows/languages/Indonesian.nsh"
+        },
+        "headerImage": "../assets/installer-header.bmp",
+        "sidebarImage": "../assets/installer-sidebar.bmp"
+      },
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper",
+        "silent": true
+      }
+    },
+    "createUpdaterArtifacts": false,
+    "longDescription": "Free, open-source calendar widgets for your Windows desktop. Shows Google Calendar and Outlook events behind your desktop icons.",
+    "licenseFile": "../LICENSE"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc3RkFGQjc1N0Q4MTlGMzUKUldRMW40RjlkZnY2ZDltS21MSk9WZllSWllGRUxwdlhWeGZDclRMSlZkaVBjWFhKUzk0Y0RWc1gK",
+      "endpoints": [],
+      "windows": {
+        "installMode": "quiet"
+      }
+    }
+  }
+}

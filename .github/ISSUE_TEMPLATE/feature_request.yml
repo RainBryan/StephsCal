@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a widget, option or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the widget or option, and what you'd use it for.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything else?
+      description: Sketches or screenshots of similar ideas are welcome.

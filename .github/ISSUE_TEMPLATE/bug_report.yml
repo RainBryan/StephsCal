@@ -1,0 +1,63 @@
+name: Bug report
+description: Something isn't working right
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve StephsCal. **Never paste your calendar link** (it works like a password) or private event details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Screenshots help (blur anything private).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open edit mode
+        2. Add the Upcoming widget
+        3. ...
+  - type: input
+    id: version
+    attributes:
+      label: StephsCal version
+      description: Settings -> About
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Settings -> System -> About (for example Windows 11 24H2)
+    validations:
+      required: true
+  - type: dropdown
+    id: placement
+    attributes:
+      label: Where are your widgets?
+      options:
+        - Behind the desktop icons
+        - Above the icons (floating)
+        - Not sure
+  - type: dropdown
+    id: wallpaper
+    attributes:
+      label: Do you use a live wallpaper app?
+      options:
+        - "No"
+        - Wallpaper Engine
+        - Lively Wallpaper
+        - Other
+  - type: dropdown
+    id: calendar
+    attributes:
+      label: Calendar service
+      multiple: true
+      options:
+        - Google Calendar
+        - Outlook / Microsoft 365
+        - Other iCal link
