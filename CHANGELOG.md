@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.9.1 (beta), 2026-12-02
+
+- Checks that installed copies update themselves. No other changes
+
 ## 0.9.0 (beta), 2026-12-02
 
 The first public release.
