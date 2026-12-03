@@ -32,6 +32,7 @@ import { SampleGlass } from "../widgets/glass/GlassCanvas";
 import { DecorFront, decorReachesOut } from "../widgets/decor/Decor";
 import { THEME_PRESETS } from "../widgets/themePresets";
 import appIcon from "../../assets/icon.svg?url";
+import { Demo, type DemoParts } from "./demo";
 
 const calendar = sampleCalendar();
 
@@ -113,7 +114,11 @@ function TaskbarButton({ x, children, active }: { x: number; children: ReactNode
  * search, File Explorer and StephsCal, then the clock. Same
  * length as a centered 1500 px bar; frosted over the wallpaper.
  */
-function Taskbar() {
+/**
+ * `solid`: a plain tint instead of the live blur, for the demo video (headless
+ * Edge sometimes captures a frame before a blurred layer's contents are drawn).
+ */
+function Taskbar({ solid = false }: { solid?: boolean }) {
   const now = new Date();
   const first = 750 - (4 * 44 - 4) / 2;
   return (
@@ -126,8 +131,8 @@ function Taskbar() {
         height: 51,
         transform: "translateX(-50%)",
         borderRadius: "8px 8px 0 0",
-        background: "rgba(62, 66, 64, 0.66)",
-        backdropFilter: "blur(28px) saturate(1.3)",
+        background: solid ? "rgba(50, 54, 53, 0.95)" : "rgba(62, 66, 64, 0.66)",
+        backdropFilter: solid ? undefined : "blur(28px) saturate(1.3)",
         boxShadow: "inset 0 1px 0 rgba(255,255,255,0.11), 0 -1px 0 rgba(0,0,0,0.18)",
         color: "#fff",
         font: `12px/16px ${UI_FONT}`,
@@ -298,7 +303,7 @@ function W({ type, size, x, y, theme = "glass", options = {}, style, custom, dec
   const px = SIZE_PX[size];
   const pos: CSSProperties = x === undefined ? { position: "relative" } : { position: "absolute", left: x, top: y };
   // Liquid glass needs to know where it sits on the wallpaper, so only placed widgets get it.
-  const liquid = theme === "glass" && x !== undefined && y !== undefined;
+  const liquid = look.theme === "glass" && x !== undefined && y !== undefined;
   return (
     <>
       {custom && <ThemeStyle settings={settings} theme={custom} />}
@@ -611,6 +616,19 @@ if (shot === "pets") {
   installTauriMock({ settings: s, monitors: [{ id: "main", primary: true, x: 0, y: 0, width: 1920, height: 1080, scale: 1 }], layer: "front" });
 }
 
+/** The demo video borrows the screenshot pieces (demo.tsx). */
+const DEMO_PARTS: DemoParts = {
+  Wallpaper,
+  Taskbar,
+  W,
+  preset,
+  looks: LOOKS,
+  kawaii: KAWAII,
+  combo,
+  heroAt: (col, row) => ({ x: right(5) + col * 174, y: at(0, row).y }),
+  appIcon,
+};
+
 const views: Record<string, () => ReactNode> = {
   // Every sticker, as drawn in code, on light and dark.
   stickers: () => (
@@ -651,6 +669,7 @@ const views: Record<string, () => ReactNode> = {
   gallery: () => <Gallery />,
   themes: () => <Themes />,
   cute: () => <Cute />,
+  demo: () => <Demo parts={DEMO_PARTS} />,
   "more-themes": () => <MoreThemes />,
   combos: () => <Combos />,
   details: () => <Details />,

@@ -36,3 +36,6 @@ src-tauri/gen/schemas
 
 # Screenshot sources (your wallpaper, taskbar, Windows icons): kept local
 docs/screenshots/source/
+
+# Demo video renders (scripts/record-demo.mjs)
+video/
