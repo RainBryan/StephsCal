@@ -27,7 +27,7 @@ StephsCal puts your Google Calendar and Outlook events right on your desktop, be
 
 </div>
 
-![StephsCal widgets on a Windows 11 desktop](docs/screenshots/hero.png)
+https://github.com/user-attachments/assets/e16c65d3-0dea-4f9a-950c-89d9cd981b4e
 
 ## Made by Bryan for Stephanie ❤️
 
@@ -54,6 +54,10 @@ StephsCal is short for *Steph's Calendar*. I made this for my gorgeous wife Step
 - Starts the moment you sign in to Windows; updates install only when you say so
 
 ## Screenshots
+
+On a Windows 11 desktop, behind the icons:
+
+![StephsCal widgets on a Windows 11 desktop](docs/screenshots/hero.png)
 
 Twelve of the widgets:
 
