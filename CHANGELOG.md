@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.9.2 (beta), 2026-12-03
+
+- Pages in the Settings window slide in gently when you open them, and so do the sections on the Settings page (turned off when Windows' "Animation effects" is off)
+
 ## 0.9.1 (beta), 2026-12-02
 
 - Checks that installed copies update themselves. No other changes

@@ -27,7 +27,7 @@ StephsCal puts your Google Calendar and Outlook events right on your desktop, be
 
 </div>
 
-https://github.com/user-attachments/assets/e16c65d3-0dea-4f9a-950c-89d9cd981b4e
+https://github.com/user-attachments/assets/cb9cad69-98da-4801-a89c-4f4d5df60ff4
 
 ## Made by Bryan for Stephanie ❤️
 

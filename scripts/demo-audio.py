@@ -405,13 +405,15 @@ def psych() -> np.ndarray:
 
 
 def few_sfx_a() -> np.ndarray:
-    """A few soft touches, in the music's key: the widgets appearing, and one picked up and dropped."""
+    """A few soft touches, in the music's key: the widgets appearing, an event clicked and pinned, and a widget picked up and dropped."""
     s = np.zeros((2, N))
     notes = [69, 72, 74, 76, 79, 81, 84]
     bar = lambda b, beats=0: 3.6 + (b - 2) * P_BAR + beats * P_BEAT  # the video's grid (demo.tsx)
     for i in range(7):  # one widget per beat
         add(s, pop(midi(notes[i])), bar(2, i), 0.08, -0.4 + i * 0.13)
-    add(s, click(1500), bar(15, 2), 0.18)  # picked up on beat 3
+    add(s, click(1500), bar(4, 1), 0.16)  # an event clicked
+    add(s, click(1300), bar(4, 3), 0.16)  # its card pinned
+    add(s, click(1500), bar(15, 2), 0.18)  # the date picked up on beat 3
     add(s, click(1100), bar(16), 0.2)  # snapped into place on the downbeat
     return s + 0.25 * reverb(s, 1.4, 0.4)
 

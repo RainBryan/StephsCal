@@ -106,9 +106,20 @@ async function openBrowser(launch) {
   for (let s = 0; s < length; s += 2) await evaluate(`window.__demoFrame(${Math.round(s * FPS)})`);
   await sleep(1500);
 
-  const shot = async (frame, file, format = "jpeg") => {
+  const capture = async (frame, format) => {
     await within(evaluate(`window.__demoFrame(${frame})`), 10000, `drawing frame ${frame}`);
-    const { data } = await within(send("Page.captureScreenshot", { format, quality: format === "jpeg" ? 93 : undefined, captureBeyondViewport: false }), 15000, `capturing frame ${frame}`);
+    return (await within(send("Page.captureScreenshot", { format, quality: format === "jpeg" ? 93 : undefined, captureBeyondViewport: false }), 15000, `capturing frame ${frame}`)).data;
+  };
+  // A frame is kept only once two captures in a row match: a picture still
+  // loading, or a layer not drawn yet, shows up as a difference.
+  const shot = async (frame, file, format = "jpeg") => {
+    let data = await capture(frame, format);
+    for (let tries = 0; tries < 6; tries++) {
+      const again = await capture(frame, format);
+      if (again === data) break;
+      data = again;
+      if (tries === 5) console.log(`frame ${frame} kept changing; using the last capture`);
+    }
     writeFileSync(file, Buffer.from(data, "base64"));
   };
   return { length, shot, close };

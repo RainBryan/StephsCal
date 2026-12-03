@@ -294,6 +294,8 @@ export function SettingsPage({ settings, update, section, onSection }: Props & {
   const [autostart, setAutostart] = useState<boolean | null>(null);
   const [recording, setRecording] = useState(false);
   const [hotkeyError, setHotkeyError] = useState<string | null>(null);
+  // Sections slide in when you pick one, not when the page opens (the page slides in then).
+  const [switched, setSwitched] = useState(false);
 
   useEffect(() => {
     let off: (() => void) | undefined;
@@ -448,12 +450,12 @@ export function SettingsPage({ settings, update, section, onSection }: Props & {
       <div className="settings-split">
         <nav className="subnav" aria-label={t("Settings")}>
           {SECTIONS.map((s) => (
-            <button key={s.id} className={`subnav-item${section === s.id ? " active" : ""}`} aria-current={section === s.id ? "true" : undefined} onClick={() => onSection(s.id)}>
+            <button key={s.id} className={`subnav-item${section === s.id ? " active" : ""}`} aria-current={section === s.id ? "true" : undefined} onClick={() => { setSwitched(true); onSection(s.id); }}>
               {t(s.label)}
             </button>
           ))}
         </nav>
-        <div className="settings-body" key={section}>
+        <div className={`settings-body${switched ? " switching" : ""}`} key={section}>
           {body}
         </div>
       </div>

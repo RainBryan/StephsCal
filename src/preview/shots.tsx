@@ -5,7 +5,7 @@
  * http://localhost:1420/shots.html?shot=hero in a browser.
  */
 import "./fakeNow";
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { installFonts } from "../fonts";
 import { STICKERS, stickerStyle } from "../widgets/decor/stickers";
 import ReactDOM from "react-dom/client";
@@ -234,6 +234,8 @@ interface WProps {
   /** Its own look: frame, stickers and font (the Look panel). */
   decor?: Decor;
   accent?: string;
+  /** Appearance changes for this widget only (the demo video softens the glass). */
+  tweak?: Partial<Settings["appearance"]>;
 }
 
 /** A ready-made theme (Appearance -> More themes) as one of your themes. */
@@ -294,10 +296,11 @@ function Cute() {
 }
 
 /** One real widget at a fixed spot, exactly as a canvas draws it. */
-function W({ type, size, x, y, theme = "glass", options = {}, style, custom, decor, accent }: WProps) {
+function W({ type, size, x, y, theme = "glass", options = {}, style, custom, decor, accent, tweak }: WProps) {
   const def = widgetRegistry[type];
   const settings = settingsWith(custom?.base ?? theme);
   if (accent) settings.appearance.accent = accent;
+  if (tweak) Object.assign(settings.appearance, tweak);
   const look = widgetLook(settings.appearance, 1, { custom });
   const font: CSSProperties = decor?.font ? ({ "--font": FONT_STACKS[decor.font].body, "--font-display": FONT_STACKS[decor.font].display } as CSSProperties) : {};
   const px = SIZE_PX[size];
@@ -642,6 +645,16 @@ function Social() {
   );
 }
 
+/** An event's details card, open by `anchor` (as a click opens it) or pinned at `pin`. */
+function DemoEventCard({ title, anchor, pin }: { title: string; anchor?: { x: number; y: number; width: number; height: number }; pin?: { x: number; y: number } }) {
+  const settings = settingsWith("glass");
+  const event = calendar.events.find((e) => e.title === title) as CalendarEvent;
+  const rect = useMemo(() => (anchor ? new DOMRect(anchor.x, anchor.y, anchor.width, anchor.height) : null), [anchor?.x, anchor?.y, anchor?.width, anchor?.height]);
+  const color = calendar.colors[event.calendarId];
+  if (pin) return <PinnedEventCard pin={{ key: event.key, calendarId: event.calendarId, monitorId: null, x: pin.x, y: pin.y, end: event.end.getTime() }} event={event} settings={settings} color={color} onMove={() => undefined} onUnpin={() => undefined} />;
+  return rect && <EventPopover event={event} anchor={rect} settings={settings} color={color} onClose={() => undefined} onPin={() => undefined} />;
+}
+
 /** The demo video borrows the screenshot pieces (demo.tsx). */
 const DEMO_PARTS: DemoParts = {
   Wallpaper,
@@ -653,6 +666,8 @@ const DEMO_PARTS: DemoParts = {
   combo,
   heroAt: (col, row) => ({ x: right(5) + col * 174, y: at(0, row).y }),
   appIcon,
+  wallpaper: () => wallpaper,
+  EventCard: DemoEventCard,
 };
 
 const views: Record<string, () => ReactNode> = {
