@@ -140,7 +140,7 @@ function Cursor({ x, y, o = 1, pressed = false }: { x: number; y: number; o?: nu
 }
 
 /** One frame of a pet's sprite sheet at 3x, for video (rows 0-9 main sheet, 10-17 moves sheet). */
-function PetSprite({ animal, row, frame, x, y, flip }: { animal: string; row: number; frame: number; x: number; y: number; flip?: boolean }) {
+export function PetSprite({ animal, row, frame, x, y, flip }: { animal: string; row: number; frame: number; x: number; y: number; flip?: boolean }) {
   const moves = row >= 10;
   return (
     <div

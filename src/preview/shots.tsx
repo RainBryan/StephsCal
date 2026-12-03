@@ -32,7 +32,7 @@ import { SampleGlass } from "../widgets/glass/GlassCanvas";
 import { DecorFront, decorReachesOut } from "../widgets/decor/Decor";
 import { THEME_PRESETS } from "../widgets/themePresets";
 import appIcon from "../../assets/icon.svg?url";
-import { Demo, type DemoParts } from "./demo";
+import { Demo, PetSprite, type DemoParts } from "./demo";
 
 const calendar = sampleCalendar();
 
@@ -616,6 +616,32 @@ if (shot === "pets") {
   installTauriMock({ settings: s, monitors: [{ id: "main", primary: true, x: 0, y: 0, width: 1920, height: 1080, scale: 1 }], layer: "front" });
 }
 
+/** 1280x640: the picture GitHub shows when the repository's link is shared (Settings -> Social preview). */
+function Social() {
+  const font = '"Segoe UI Variable Display", "Segoe UI", sans-serif';
+  return (
+    <Wallpaper>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(8,10,14,0.72) 0%, rgba(8,10,14,0.35) 52%, rgba(8,10,14,0) 75%)" }} />
+      <div style={{ position: "absolute", left: 72, top: 0, bottom: 0, display: "grid", alignContent: "center", gap: 14, color: "#fff" }}>
+        <img src={appIcon} width={108} height={108} alt="" style={{ filter: "drop-shadow(0 10px 24px rgba(0,0,0,0.45))" }} />
+        <div style={{ font: `700 82px ${font}`, letterSpacing: "-0.03em", lineHeight: 1 }}>StephsCal</div>
+        <div style={{ font: `400 29px ${font}`, opacity: 0.92, maxWidth: 680, lineHeight: 1.25 }}>Calendar widgets for your Windows 11 desktop</div>
+        <div style={{ display: "flex", gap: 10, marginTop: 10 }}>
+          {["Free", "Open source", "10 languages"].map((t) => (
+            <span key={t} style={{ padding: "8px 16px", borderRadius: 999, background: "rgba(255,255,255,0.14)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.2)", font: `600 19px ${font}` }}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+      <W type="clock-next" size="m" x={890} y={52} />
+      <W type="month-next" size="m" x={890} y={240} custom={preset("strawberry-milk")} />
+      <W type="up-next" size="m" x={890} y={428} custom={preset("cloud-nine")} />
+      <PetSprite animal="chihuahua" row={0} frame={0} x={700} y={438} />
+    </Wallpaper>
+  );
+}
+
 /** The demo video borrows the screenshot pieces (demo.tsx). */
 const DEMO_PARTS: DemoParts = {
   Wallpaper,
@@ -671,6 +697,7 @@ const views: Record<string, () => ReactNode> = {
   cute: () => <Cute />,
   demo: () => <Demo parts={DEMO_PARTS} />,
   "more-themes": () => <MoreThemes />,
+  social: () => <Social />,
   combos: () => <Combos />,
   details: () => <Details />,
   pinned: () => <Pinned />,

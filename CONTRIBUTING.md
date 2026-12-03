@@ -1,6 +1,6 @@
 # Contributing to StephsCal
 
-Thanks for helping. Bug reports, ideas and pull requests are all welcome.
+Thanks for helping. Bug reports, ideas and pull requests are all welcome. Please follow our [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Setup
 

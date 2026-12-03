@@ -32,6 +32,7 @@ $shots = @(
   @("themes", 1600, 620, $false),
   @("cute", 1600, 640, $false),
   @("more-themes", 1600, 820, $false),
+  @("social", 1280, 640, $false),
   @("combos", 1600, 640, $false),
   @("details", 1100, 620, $false),
   @("settings-calendars", 1160, 780, $true),
