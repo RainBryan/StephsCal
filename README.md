@@ -1,12 +1,33 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="120" alt="StephsCal app icon">
+
 # StephsCal
 
-Free, open-source calendar widgets for your Windows 11 desktop.
+**Free, open-source calendar widgets for your Windows 11 desktop.**
 
-StephsCal puts your Google Calendar and Outlook events right on your desktop, behind your icons like part of the wallpaper. No subscription, no account with us, no tracking.
+[![Build](https://img.shields.io/github/actions/workflow/status/RainBryan/StephsCal/ci.yml?branch=main&label=build)](https://github.com/RainBryan/StephsCal/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/RainBryan/StephsCal?label=release&color=8e6cf0)](https://github.com/RainBryan/StephsCal/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/RainBryan/StephsCal/total?label=downloads&color=3a8be0)](https://github.com/RainBryan/StephsCal/releases)
+[![Downloads of the latest release](https://img.shields.io/github/downloads/RainBryan/StephsCal/latest/total?label=downloads%40latest&color=3a8be0)](https://github.com/RainBryan/StephsCal/releases/latest)
+[![Stars](https://img.shields.io/github/stars/RainBryan/StephsCal?style=flat&color=ffd54f)](https://github.com/RainBryan/StephsCal/stargazers)
+[![License](https://img.shields.io/github/license/RainBryan/StephsCal?color=3fbf7f)](LICENSE)
+
+[![Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D4)](#install)
+[![10 languages](https://img.shields.io/badge/languages-10-3fbf7f)](#features)
+[![Built with Tauri](https://img.shields.io/badge/built%20with-Tauri%202-24C8DB)](https://tauri.app)
+[![No tracking](https://img.shields.io/badge/tracking-none-3fbf7f)](PRIVACY.md)
+[![Made for Stephanie](https://img.shields.io/badge/made%20for-Stephanie%20%E2%9D%A4-ff6fa8)](#made-by-bryan-for-stephanie-%EF%B8%8F)
+
+StephsCal puts your Google Calendar and Outlook events right on your desktop, behind your icons like part of the wallpaper.<br>No subscription, no account with us, no tracking.
+
+[![Download for Windows 11](https://img.shields.io/badge/Download-for%20Windows%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/RainBryan/StephsCal/releases/latest)
+
+[Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Questions](#questions) · [What's new](CHANGELOG.md) · [Privacy](PRIVACY.md)
+
+</div>
 
 ![StephsCal widgets on a Windows 11 desktop](docs/screenshots/hero.png)
-
-**[Download the latest version](../../releases/latest)** · [What's new](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
 ## Made by Bryan for Stephanie ❤️
 
@@ -108,6 +129,12 @@ npm run tauri build    # the setup .exe, in src-tauri/target/release/bundle/nsis
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: see [SECURITY.md](SECURITY.md).
+
+## Star history
+
+<a href="https://star-history.com/#RainBryan/StephsCal&Date">
+  <img src="https://api.star-history.com/svg?repos=rainbryan%2Fstephscal&type=Date" alt="Star history chart for StephsCal" width="600">
+</a>
 
 ## License
 
