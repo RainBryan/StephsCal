@@ -22,6 +22,9 @@
 StephsCal puts your Google Calendar and Outlook events right on your desktop, behind your icons like part of the wallpaper.<br>No subscription, no account with us, no tracking.
 
 [![Download for Windows 11](https://img.shields.io/badge/Download-for%20Windows%2011-0078D4?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/RainBryan/StephsCal/releases/latest)
+[![Like StephsCal on GitHub](https://img.shields.io/github/stars/RainBryan/StephsCal?style=for-the-badge&label=Like&color=ff6fa8&logo=githubsponsors&logoColor=white)](https://github.com/RainBryan/StephsCal)
+
+<sub>Like it? Tap <b>Star</b> at the top of the page. It's GitHub's like button, and it helps others find StephsCal.</sub>
 
 [Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Questions](#questions) · [What's new](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
