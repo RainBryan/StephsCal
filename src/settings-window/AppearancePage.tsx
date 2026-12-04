@@ -8,7 +8,8 @@ import { Row, Section, Segmented, Slider, Swatches, Toggle } from "./controls";
 import { useLayoutEffect, useRef, useState } from "react";
 import { SampleGlass } from "../widgets/glass/GlassCanvas";
 import { ThemeStyle } from "../widgets/ThemeStyle";
-import { addPreset, addTheme, importTheme, ThemeMaker } from "./ThemeMaker";
+import { addPreset, addTheme, deleteTheme, exportTheme, importTheme, ThemeMaker } from "./ThemeMaker";
+import { addMenuItems } from "../ui/ContextMenu";
 import { THEME_PRESETS } from "../widgets/themePresets";
 import { ChevronIcon } from "./icons";
 import { SAMPLE_WALLPAPER } from "../widgets/glass/sampleWallpaper";
@@ -61,6 +62,16 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
   const baseTheme = custom?.base ?? a.theme;
   const [themeError, setThemeError] = useState<string | null>(null);
   const [presetsOpen, setPresetsOpen] = useState(false);
+  // Right-click on one of your themes: rename it on its tile, or confirm deleting it.
+  const [renaming, setRenaming] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const [themeNote, setThemeNote] = useState<string | null>(null);
+  const deletingTheme = settings.customThemes.find((x) => x.id === deleting);
+  const renameTheme = (id: string, name: string) => {
+    const next = name.trim().slice(0, 40);
+    if (next) void update((s) => ({ ...s, customThemes: s.customThemes.map((x) => (x.id === id ? { ...x, name: next } : x)) }));
+    setRenaming(null);
+  };
   const setGeneral = <K extends keyof Settings["general"]>(key: K, value: Settings["general"][K]) =>
     void update((s) => ({ ...s, general: { ...s.general, [key]: value } }));
 
@@ -92,6 +103,7 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
               aria-checked={!custom && a.theme === tile.value}
               className={`theme-tile${!custom && a.theme === tile.value ? " on" : ""}`}
               onClick={() => void update((s) => ({ ...s, appearance: { ...s.appearance, theme: tile.value, customTheme: "" } }))}
+              onContextMenu={(e) => addMenuItems(e, [{ label: t("New theme from this"), onSelect: () => void addTheme(settings, update, undefined, tile.value).then(setThemeError) }])}
             >
               <span className="tile-wrap">
                 <span className="tile-swatch" style={{ background: tile.bg, color: tile.fg }}>
@@ -106,6 +118,38 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
             const base = THEME_TILES.find((x) => x.value === ct.base) ?? THEME_TILES[0];
             // A copy of a ready-made theme keeps its tile while its CSS is unchanged.
             const preset = THEME_PRESETS.find((p) => p.theme.css === ct.css);
+            const swatch = (
+              <span className="tile-wrap">
+                <span
+                  className="tile-swatch"
+                  style={preset ? { background: preset.swatch, color: preset.ink } : { background: ct.background || base.bg, color: ct.text || base.fg, boxShadow: ct.accent ? `inset 0 -4px 0 ${ct.accent}` : undefined }}
+                >
+                  Aa
+                </span>
+              </span>
+            );
+            if (renaming === ct.id)
+              return (
+                <div key={ct.id} className={`theme-tile renaming${custom?.id === ct.id ? " on" : ""}`}>
+                  {swatch}
+                  <input
+                    className="tile-rename"
+                    autoFocus
+                    defaultValue={ct.name}
+                    maxLength={40}
+                    aria-label={t("Theme name")}
+                    onFocus={(e) => e.target.select()}
+                    onBlur={(e) => renameTheme(ct.id, e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") e.currentTarget.blur();
+                      if (e.key === "Escape") {
+                        e.currentTarget.value = ct.name;
+                        e.currentTarget.blur();
+                      }
+                    }}
+                  />
+                </div>
+              );
             return (
               <button
                 key={ct.id}
@@ -113,15 +157,17 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
                 aria-checked={custom?.id === ct.id}
                 className={`theme-tile${custom?.id === ct.id ? " on" : ""}`}
                 onClick={() => set("customTheme", ct.id)}
+                onContextMenu={(e) =>
+                  addMenuItems(e, [
+                    { label: t("Rename"), onSelect: () => setRenaming(ct.id) },
+                    { label: t("Duplicate"), onSelect: () => void addTheme(settings, update, ct).then(setThemeError) },
+                    { label: t("Export…"), onSelect: () => void exportTheme(ct).then(setThemeNote) },
+                    "separator",
+                    { label: t("Delete"), danger: true, onSelect: () => setDeleting(ct.id) },
+                  ])
+                }
               >
-                <span className="tile-wrap">
-                  <span
-                    className="tile-swatch"
-                    style={preset ? { background: preset.swatch, color: preset.ink } : { background: ct.background || base.bg, color: ct.text || base.fg, boxShadow: ct.accent ? `inset 0 -4px 0 ${ct.accent}` : undefined }}
-                  >
-                    Aa
-                  </span>
-                </span>
+                {swatch}
                 <span className="tile-name">{ct.name}</span>
               </button>
             );
@@ -153,6 +199,33 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
         {themeError && (
           <div className="set-row">
             <p className="form-error">{themeError}</p>
+          </div>
+        )}
+        {themeNote && !themeError && (
+          <div className="set-row">
+            <p className="subtle">{themeNote}</p>
+          </div>
+        )}
+        {deletingTheme && (
+          <div className="set-row">
+            <div className="set-text">
+              <div className="set-label">{t("Delete {name}?", { name: deletingTheme.name })}</div>
+              <div className="set-hint">{t("Widgets using it go back to the theme underneath.")}</div>
+            </div>
+            <div className="set-control">
+              <button
+                className="btn danger"
+                onClick={() => {
+                  void deleteTheme(update, deletingTheme);
+                  setDeleting(null);
+                }}
+              >
+                {t("Delete")}
+              </button>
+              <button className="btn" onClick={() => setDeleting(null)}>
+                {t("Cancel")}
+              </button>
+            </div>
           </div>
         )}
         {/* Ready-made themes fold away, so the page stays short. */}

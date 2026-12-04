@@ -405,7 +405,6 @@
   border: 1px solid var(--ui-border);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
   color: var(--ui-text);
-  user-select: text;
   animation: fade-in 120ms ease-out;
   display: flex;
   flex-direction: column;
@@ -493,11 +492,6 @@
 .pinned-card.dragging {
   cursor: grabbing;
   box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
-}
-
-.pinned-card .ep-desc {
-  cursor: auto;
-  user-select: text;
 }
 
 .pinned-card .ep-icon,
@@ -833,9 +827,3 @@
   background: conic-gradient(#e66, #eb5, #6c6, #5be, #a7e, #e66);
 }
 
-.look-swatch.custom input {
-  position: absolute;
-  inset: -4px;
-  opacity: 0;
-  cursor: pointer;
-}

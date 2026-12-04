@@ -1,0 +1,95 @@
+/* StephsCal's right-click menu (src/ui/ContextMenu.tsx). Same tones as the
+   Select list: "settings" follows the app theme, "canvas" is the edit-mode style. */
+
+.ctx-menu {
+  --ctx-pop: #fbfbfb;
+  --ctx-border: rgba(0, 0, 0, 0.1);
+  --ctx-text: #1b1b1f;
+  --ctx-active: rgba(0, 0, 0, 0.06);
+  --ctx-accent: #3a6fd8;
+  --ctx-danger: #c42b1c;
+  position: fixed;
+  z-index: 10001;
+  min-width: 190px;
+  max-width: 320px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--ctx-border);
+  background: var(--ctx-pop);
+  color: var(--ctx-text);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font-size: 13.5px;
+  user-select: none;
+  outline: none;
+  animation: ctx-in 100ms ease-out;
+}
+
+:root[data-theme="dark"] .ctx-menu.tone-settings,
+.ctx-menu.tone-canvas {
+  --ctx-pop: #2b2b2f;
+  --ctx-border: rgba(255, 255, 255, 0.1);
+  --ctx-text: #f3f3f5;
+  --ctx-active: rgba(255, 255, 255, 0.09);
+  --ctx-accent: #7d9ef0;
+  --ctx-danger: #ff8a80;
+}
+
+:root[data-theme="light"] .ctx-menu.tone-canvas {
+  --ctx-pop: #fbfbfb;
+  --ctx-border: rgba(0, 0, 0, 0.1);
+  --ctx-text: #1b1b1f;
+  --ctx-active: rgba(0, 0, 0, 0.06);
+  --ctx-accent: #3a6fd8;
+  --ctx-danger: #c42b1c;
+}
+
+.ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px 0 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ctx-item.active {
+  background: var(--ctx-active);
+}
+
+.ctx-item.danger {
+  color: var(--ctx-danger);
+}
+
+.ctx-item.disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ctx-check {
+  width: 18px;
+  text-align: center;
+  color: var(--ctx-accent);
+  font-size: 12px;
+}
+
+.ctx-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--ctx-border);
+}
+
+@keyframes ctx-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctx-menu {
+    animation: none;
+  }
+}

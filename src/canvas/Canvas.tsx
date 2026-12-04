@@ -17,7 +17,8 @@ import { myKind, myName } from "../widgets/decor/stickers";
 import { StickerLibraryProvider, type StickerLibrary } from "./StickerPicker";
 import { NOTICE_MARGIN } from "../widgets/pets/behavior";
 import { canvasOrigin } from "../lib/canvasOrigin";
-import { setLanguage } from "../i18n";
+import { setLanguage, t } from "../i18n";
+import { ContextMenuProvider, type MenuItem } from "../ui/ContextMenu";
 import { useAppTheme } from "../settings-window/theme";
 import { BackdropContext, useBackdrop } from "../widgets/glass/Backdrop";
 import { ThemeStyle } from "../widgets/ThemeStyle";
@@ -419,7 +420,34 @@ export function Canvas() {
     setSelected(id);
   };
 
+  // A copy in the nearest free spot, unlocked, with the same look and options.
+  const duplicate = (w: WidgetInstance) => {
+    const r = rectOf(w);
+    const spot = findFreeSpot({ width: r.width, height: r.height }, widgets.map(rectOf), bounds, { step: settings.placement.gridSize });
+    const id = `w-${w.type}-${Date.now().toString(36)}`;
+    save((s) => ({ ...s, widgets: [...s.widgets, { ...w, id, monitorId: info.monitorId, x: spot.x, y: spot.y, locked: false }] }));
+    setSelected(id);
+  };
+
+  // Right-click in edit mode: on a widget its own actions (WidgetFrame), then these;
+  // on the empty desktop just these. Panels and the toolbar get none.
+  const placementSet = (patch: Partial<Settings["placement"]>) => save((s) => ({ ...s, placement: { ...s.placement, ...patch } }));
+  const editMenu = (target: Element): MenuItem[] | null =>
+    editMode && (target.closest(".edit-backdrop") || (target.closest("[data-widget-id]") && !target.closest(".widget-bar, .position-picker, .options-panel")))
+      ? [
+          { label: t("Add widget"), onSelect: () => setGalleryOpen(true) },
+          "separator",
+          { label: t("Snap to grid"), checked: settings.placement.snapToGrid, onSelect: () => placementSet({ snapToGrid: !settings.placement.snapToGrid }) },
+          { label: t("Smart guides"), checked: settings.placement.guides, onSelect: () => placementSet({ guides: !settings.placement.guides }) },
+          { label: t("Lock positions"), checked: settings.placement.locked, onSelect: () => placementSet({ locked: !settings.placement.locked }) },
+          "separator",
+          { label: t("Open Settings"), onSelect: () => void ipc.showSettings() },
+          { label: t("Done editing"), onSelect: () => void ipc.setEditMode(false) },
+        ]
+      : null;
+
   return (
+    <ContextMenuProvider tone="canvas" fallback={editMenu}>
     <div className={`canvas${editMode ? " editing" : ""}`}>
       {showWallpaper && wallpaper && (
         <Wallpaper info={wallpaper} label={label} monitor={info.rect} virtualRect={info.virtualRect} />
@@ -464,6 +492,8 @@ export function Canvas() {
               save((s) => ({ ...s, widgets: s.widgets.filter((x) => x.id !== w.id) }));
               setSelected(null);
             }}
+            onSelect={() => setSelected(w.id)}
+            onDuplicate={() => duplicate(w)}
           />
         ))}
       </div>
@@ -519,6 +549,7 @@ export function Canvas() {
         <WidgetGallery settings={settings} calendar={calendar} onAdd={addWidget} onClose={() => setGalleryOpen(false)} />
       )}
     </div>
+    </ContextMenuProvider>
   );
 }
 

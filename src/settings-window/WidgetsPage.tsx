@@ -7,6 +7,7 @@ import { parseCombo, SLOT_KINDS } from "../widgets/combo/model";
 import { widgetRegistry } from "../widgets/registry";
 import { Section, Toggle } from "./controls";
 import { Select } from "../ui/Select";
+import { addMenuItems, type MenuItem } from "../ui/ContextMenu";
 import { MonitorMap } from "./MonitorMap";
 
 interface Props {
@@ -47,6 +48,27 @@ export function WidgetsPage({ settings, update }: Props) {
     update((s) => ({ ...s, widgets: s.widgets.map((w) => (w.id === id ? { ...w, ...change } : w)) }));
   const remove = (id: string) => update((s) => ({ ...s, widgets: s.widgets.filter((w) => w.id !== id) }));
 
+  // Right-click a widget's row or its box on the map. Remove only opens the confirm.
+  const menuFor = (w: WidgetInstance): MenuItem[] => [
+    { label: t("Interactive"), checked: w.interactive, onSelect: () => void patch(w.id, { interactive: !w.interactive }) },
+    { label: t("Locked"), checked: w.locked, onSelect: () => void patch(w.id, { locked: !w.locked }) },
+    "separator",
+    ...monitors.flatMap((m, i): MenuItem[] =>
+      monitors.length > 1 && m.id !== monitorOf(w)
+        ? [{ label: t("Move to {display}", { display: m.primary ? t("Display {n} (main)", { n: i + 1 }) : t("Display {n}", { n: i + 1 }) }), onSelect: () => void patch(w.id, { monitorId: m.id }) }]
+        : [],
+    ),
+    "separator",
+    {
+      label: t("Remove"),
+      danger: true,
+      onSelect: () => {
+        setConfirm(w.id);
+        requestAnimationFrame(() => document.querySelector(`[data-widget-row="${CSS.escape(w.id)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+      },
+    },
+  ];
+
   const groups = monitors.length
     ? monitors.map((m, i) => ({ id: m.id, label: monitorLabel(m, i), widgets: settings.widgets.filter((w) => monitorOf(w) === m.id) }))
     : [{ id: "", label: t("Your desktop"), widgets: settings.widgets }];
@@ -72,6 +94,7 @@ export function WidgetsPage({ settings, update }: Props) {
           nameOf={widgetName}
           hot={hot}
           onHot={setHot}
+          menuFor={menuFor}
         />
       )}
 
@@ -100,6 +123,8 @@ export function WidgetsPage({ settings, update }: Props) {
                   className={`set-row widget-row${hot === w.id ? " hot" : ""}`}
                   onMouseEnter={() => setHot(w.id)}
                   onMouseLeave={() => setHot(null)}
+                  data-widget-row={w.id}
+                  onContextMenu={(e) => addMenuItems(e, menuFor(w))}
                 >
                   <div className="set-text">
                     <div className="set-label" title={widgetName(w)}>

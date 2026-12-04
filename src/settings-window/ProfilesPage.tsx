@@ -4,6 +4,7 @@ import { timeAgo } from "../lib/format";
 import { ipc } from "../lib/ipc";
 import { exportDocument, importDocument, MAX_PROFILES, type Profile, type Settings } from "../settings/schema";
 import { Section } from "./controls";
+import { addMenuItems } from "../ui/ContextMenu";
 
 interface Props {
   settings: Settings;
@@ -117,7 +118,19 @@ export function ProfilesPage({ settings, update }: Props) {
       {profiles.length > 0 && (
         <Section title={t("Saved profiles")}>
           {profiles.map((p) => (
-            <div key={p.id} className="set-row">
+            <div
+              key={p.id}
+              className="set-row"
+              onContextMenu={(e) =>
+                addMenuItems(e, [
+                  { label: t("Apply"), onSelect: () => void apply(p) },
+                  { label: t("Replace this profile with your current layout"), onSelect: () => void overwrite(p) },
+                  { label: t("Rename"), onSelect: () => setRenaming(p.id) },
+                  "separator",
+                  { label: t("Delete"), danger: true, onSelect: () => setConfirm(p.id) },
+                ])
+              }
+            >
               <div className="set-text">
                 {renaming === p.id ? (
                   <input

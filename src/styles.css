@@ -49,9 +49,17 @@ body,
   user-select: none;
 }
 
+/* Widgets, event cards and pinned cards never highlight text or drag
+   pictures out; only the editor's text boxes can be selected. */
 .canvas {
   position: fixed;
   inset: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.canvas img,
+.canvas svg {
+  -webkit-user-drag: none;
 }
 
 .wallpaper {

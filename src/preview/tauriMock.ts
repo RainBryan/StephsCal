@@ -49,6 +49,12 @@ export function installTauriMock(state: MockState): void {
     windows_region: () => "US",
     list_photos: () => ["lake.jpg", "sunset.jpg", "forest.jpg"],
     pick_photo_folder: () => "C:\\Sample photos",
+    // The browser's own eyedropper stands in for the native one (Esc gives null).
+    pick_screen_color: async () => {
+      const Dropper = (window as unknown as { EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper;
+      if (!Dropper) return "#7fb6e8";
+      return new Dropper().open().then((r) => r.sRGBHex, () => null);
+    },
     holiday_feeds: () => [],
     // Pretend Google answered: name the calendar after the holiday id in the link.
     add_calendar: (a) => {

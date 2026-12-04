@@ -40,7 +40,7 @@ StephsCal is short for *Steph's Calendar*. I made this for my gorgeous wife Step
 - **17 widgets:** month, month + next event, two months, week strip, week view, upcoming, today timeline, up next, clock + next event, big date, countdown, free time, birthdays, next holiday, days together, photo frame and a pet
 - **Combo widgets:** up to 4 widgets in one frame, side by side, stacked or as a grid
 - **Interactive widgets:** click an event for its details, page through months, scroll lists, and pin an event's card to the desktop until it's over
-- **Pets:** a pixel-art panda, otter, cat, Yorkie or Chihuahua living on your desktop. Each naps, plays and wanders about in its own way, follows your pointer for a while (the cat chases a ball of yarn), waves when you click it, jumps when an error popup appears, and showers hearts when you rub it
+- **Pets:** a pixel-art panda, otter, cat, Yorkie, Chihuahua or pug living on your desktop. Each naps, plays and wanders about in its own way, follows your pointer for a while (the cat chases a ball of yarn), waves when you click it, jumps when an error popup appears, and showers hearts when you rub it
 - **Make it yours:** 8 themes, accent color, opacity, roundness, fonts (30+ built in), today-marker style and much more
 - **Liquid glass:** four glass styles that bend and frost your wallpaper behind each widget, each with its own sliders. Over Wallpaper Engine or Lively it turns into clear glass
 - **Any color:** tint every widget's background pink, black, red or anything else, or give one widget its own color

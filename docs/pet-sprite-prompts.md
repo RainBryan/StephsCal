@@ -23,7 +23,7 @@ Prompts the Pet widget's sprite sheets in `assets/pets/` were drawn from, with a
 | 10 | happy (cat: pounce) | once |
 
 - Look poses (row 9), by column: 1 ahead, 2 up and ahead, 3 straight up, 4 at the viewer, 5 down and ahead, 6 down at its feet, 7 back over its shoulder, 8 up and back.
-- File names: `panda.png`, `otter.png`, `cat.png` (plus `cat-yarn.png`), `yorkie.png`, `chihuahua.png` in `assets/pets/`.
+- File names: `panda.png`, `otter.png`, `cat.png` (plus `cat-yarn.png`), `yorkie.png`, `chihuahua.png`, `pug.png` in `assets/pets/`.
 - Each animal also has a **moves sheet** (`<animal>-moves.png`, see [Moves sheets](#moves-sheets) below) so it can walk about, follow the pointer, greet you and so on. Without it the pet stays in its spot and only turns its head.
 
 ## Panda
@@ -170,6 +170,34 @@ HOW
 Generate each row as its own large image on a flat solid background, then use Python (Pillow) to remove the background, scale down with nearest-neighbor to 64x64 frames, line up the feet, and assemble the sheet. Check that the file is exactly 512x640, every frame is transparent around the dog, and the dog doesn't jump in size or position between frames.
 ```
 
+## Pug
+
+```text
+Draw an original, cute pixel-art sprite sheet of a PUG puppy for a desktop pet app, and save it as pug.png.
+
+SHEET RULES
+- PNG with a transparent background, exactly 512x640 px: 8 columns x 10 rows of 64x64 frames, read left to right.
+- Real pixel art: hard pixel edges, no blur, no anti-aliasing into the background, a soft dark outline, about 24 colors, kawaii style with big round shiny eyes. Fawn coat, a black flat muzzle and black velvety folded ears, a few soft forehead wrinkles, a chubby round body and a tail curled tight over its back.
+- The pug faces RIGHT, is centered in every frame, stays the same size (about 52x52), and its feet/bottom sit on the same line (y = 60) in every frame.
+- No text except a small "z" or "!" where noted. No background, no ground shadow.
+- Frames flow smoothly; looping rows loop back to their first frame without a jump.
+
+ROWS (top to bottom)
+1. idle (loop): sitting upright, proud and proper, chest out, curly tail wiggling a little, snuffly breathing, blinking.
+2. idle-alt (loop): lying down like a posh little gentleman: front paws neatly crossed in front of him, head held high, perfect form; only blinks, a slow breath and the odd smug little snort.
+3. doze (plays once): sitting, eyes droop, head nods, then he turns once and curls up into a tight round ball, nose tucked to his curly tail. The last frame matches the first frame of row 4.
+4. sleep (loop): curled up in a tight round ball, nose to tail, breathing, tiny snore puffs, a small "z" drifts up.
+5. sleep-alt (loop): asleep on his side stretched out as far as he can go, all four legs straight out and stiff like a plank, tongue poking out, a small "z"; only his belly rises and falls.
+6. wake (plays once): lifts his head, a big snorty yawn, a full-body shake, sits. Ends in the row 1 pose.
+7. bark (plays once, in place of being scared: he never gets scared, he barks): plants his feet, puffs up, barks twice with his mouth wide open and small sound-burst lines in front of his mouth (no letters), then settles back to sitting.
+8. wave (plays once): sitting, lifts one front paw, waves it, lowers it.
+9. look (8 STILL poses, not an animation; the app picks one to face the mouse pointer as it moves): sitting, eyes on the pointer, and in every pose his head is twisted into a big quizzical pug head tilt, alternating the side of the tilt from column to column so his head twists back and forth as the pointer moves. By column: 1 looking ahead (right), 2 up and ahead, 3 straight up, 4 at the viewer, 5 down and ahead, 6 down at its feet, 7 back over its shoulder (left), 8 up and back.
+10. happy (plays once): a happy wiggle of its whole back end with its curly tail, a small pink heart pops up above.
+
+HOW
+Generate each row as its own large image on a flat solid background, then use Python (Pillow) to remove the background, scale down with nearest-neighbor to 64x64 frames, line up the feet, and assemble the sheet. Check that the file is exactly 512x640, every frame is transparent around the dog, and the dog doesn't jump in size or position between frames.
+```
+
 ## Moves sheets
 
 A second sheet per animal: walking and running (to wander about and follow the pointer) and more reactions. Paste each prompt into the same chat that drew that animal: it already knows the style and the character, so the prompts only say what to add.
@@ -188,7 +216,7 @@ A second sheet per animal: walking and running (to wander about and follow the p
 | 7 | yawn | once |
 | 8 | trick, or look (8 still poses) for the cat | once |
 
-- File names: `panda-moves.png`, `otter-moves.png`, `cat-moves.png`, `yorkie-moves.png`, `chihuahua-moves.png` in `assets/pets/`.
+- File names: `panda-moves.png`, `otter-moves.png`, `cat-moves.png`, `yorkie-moves.png`, `chihuahua-moves.png`, `pug-moves.png` in `assets/pets/`.
 
 ### Panda moves
 
@@ -263,4 +291,19 @@ Make more frames for this Chihuahua: a second sheet, chihuahua-moves.png, in the
 6. stretch (once): front paws forward, back end up
 7. yawn (once): a big yawn with its tongue curling
 8. trick (once): a full-body shake from ears to tail
+```
+
+### Pug moves
+
+```text
+Make more frames for this pug: a second sheet, pug-moves.png, in the same style and size as pug.png. 512x512, 8 columns x 8 rows of 64x64 frames, facing right, feet on the same line as pug.png. Draw walking and running in place (the app moves it across the screen).
+
+1. walk (loop): a dignified waddly little trot, head up, curly tail bobbing
+2. run (loop): zoomies, low and fast, ears flapping, tongue out
+3. greet (once): perks up, a big head tilt one way then the other, wiggles his back end
+4. play (once): a play bow, then a bounce
+5. sniff (loop): nose to the ground, snuffling
+6. stretch (once): front paws forward, back end up, then sits
+7. yawn (once): a big yawn with its tongue curling, then a head shake
+8. trick (once): a slow quizzical head tilt to one side, then all the way to the other, then back to straight
 ```

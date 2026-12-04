@@ -25,6 +25,8 @@ import { NextHolidayWidget } from "./NextHolidayWidget";
 import { PhotoFrameWidget } from "./PhotoFrameWidget";
 import { WeekViewWidget } from "./WeekViewWidget";
 import { PetWidget } from "./pets/PetWidget";
+import { PET_ANIMALS, PET_NAMES } from "./pets/behavior";
+import { petHasArt } from "./pets/sheets";
 import { StickerWidget } from "./decor/StickerWidget";
 
 export type WidgetOptions = Record<string, string | number | boolean>;
@@ -252,7 +254,7 @@ const defs: WidgetDefinition[] = [
   {
     type: "pet",
     name: msg("Pet"),
-    description: msg("A little panda, otter, cat, Yorkie or Chihuahua that wanders about, naps, plays and follows your pointer for a while. As a row it has the whole width of the screen; as a box it stays inside it."),
+    description: msg("A little panda, otter, cat, Yorkie, Chihuahua or pug that wanders about, naps, plays and follows your pointer for a while. As a row it has the whole width of the screen; as a box it stays inside it."),
     sizes: ["row", "m"],
     defaultSize: "row",
     component: PetWidget,
@@ -264,13 +266,8 @@ const defs: WidgetDefinition[] = [
         label: msg("Animal"),
         type: "select",
         default: "panda",
-        choices: [
-          { value: "panda", label: msg("Panda") },
-          { value: "otter", label: msg("Otter") },
-          { value: "cat", label: msg("Cat") },
-          { value: "yorkie", label: msg("Yorkie") },
-          { value: "chihuahua", label: msg("Chihuahua") },
-        ],
+        // Only animals whose sprite sheet is in assets/pets.
+        choices: PET_ANIMALS.filter(petHasArt).map((a) => ({ value: a, label: PET_NAMES[a] })),
       },
       { key: "name", label: msg("Name"), type: "text", placeholder: "Bao", default: "" },
     ],

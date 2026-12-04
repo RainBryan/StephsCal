@@ -3,6 +3,7 @@ import { useState } from "react";
 import { EDGE_FRAMES, FONT_STACKS, FRAME_EDGES, FRAMES, MAX_STICKERS, type FrameEdge, STICKER_SPOTS, type Decor, type FontChoice, type Sticker, type StickerSpot } from "../settings/schema";
 import { ipc } from "../lib/ipc";
 import { Select } from "../ui/Select";
+import { ColorButton } from "../ui/ColorPicker";
 import { FRAME_LABELS, frameEdges } from "../widgets/decor/frames";
 import { pictureUrl } from "../widgets/decor/Decor";
 import { stickerStyle } from "../widgets/decor/stickers";
@@ -143,9 +144,7 @@ export function LookPanel({ decor, defaultFont, accent, appearanceTint, placemen
               {TINT_COLORS.map((c) => (
                 <button key={c} role="radio" aria-checked={decor.tint === c} className={`look-swatch${decor.tint === c ? " on" : ""}`} style={{ background: c }} title={c} onClick={() => set({ tint: c })} />
               ))}
-              <label className="look-swatch custom" title={t("Custom color")}>
-                <input type="color" value={decor.tint} aria-label={t("Custom color")} onChange={(e) => set({ tint: e.target.value })} />
-              </label>
+              <ColorButton tone="canvas" className={`look-swatch custom${TINT_COLORS.includes(decor.tint) ? "" : " on"}`} value={decor.tint} label={t("Custom color")} onChange={(v) => set({ tint: v })} />
             </div>
             <Range label={t("Tint strength")} value={decor.tintStrength ?? appearanceTint} min={5} max={100} step={5} unit="%" onChange={(v) => set({ tintStrength: v })} />
           </>

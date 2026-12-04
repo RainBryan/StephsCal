@@ -12,6 +12,8 @@ import {
 } from "../settings/schema";
 import { AlertIcon, ChevronIcon, PlusIcon, RefreshIcon } from "./icons";
 import { Select } from "../ui/Select";
+import { ColorButton } from "../ui/ColorPicker";
+import { addMenuItems } from "../ui/ContextMenu";
 import { HolidaySettings } from "./Holidays";
 import { calendarName } from "../calendar/holidays";
 import { msg, t } from "../i18n";
@@ -147,7 +149,25 @@ function CalendarRow({
   };
 
   return (
-    <div className={`row${c.enabled ? "" : " disabled"}`}>
+    <div
+      className={`row${c.enabled ? "" : " disabled"}`}
+      onContextMenu={(e) =>
+        addMenuItems(e, [
+          { label: t("Show on widgets"), checked: c.enabled, onSelect: () => onChange({ enabled: !c.enabled }) },
+          { label: t("Refresh now"), onSelect: () => void ipc.refreshCalendars([c.id]) },
+          { label: t("Calendar options"), checked: expanded, onSelect: () => setExpanded(!expanded) },
+          "separator",
+          {
+            label: t("Remove calendar"),
+            danger: true,
+            onSelect: () => {
+              setExpanded(true);
+              setConfirming(true);
+            },
+          },
+        ])
+      }
+    >
       <div className="row-main">
         <span className="swatch" style={{ background: c.color }} aria-hidden="true" />
         <div className="row-text">
@@ -202,9 +222,7 @@ function CalendarRow({
                   onClick={() => onChange({ color: col })}
                 />
               ))}
-              <label className="swatch-btn custom" title={t("Custom color")}>
-                <input type="color" value={c.color} onChange={(e) => onChange({ color: e.target.value })} />
-              </label>
+              <ColorButton className="swatch-btn custom" value={c.color} label={t("Custom color")} onChange={(color) => onChange({ color })} />
             </div>
           </div>
           <div className="field">

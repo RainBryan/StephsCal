@@ -25,12 +25,12 @@ const COLORS = ["#ff6fa8", "#e5484d", "#ff9640", "#ffd54f", "#3fbf7f", "#3a8be0"
 const newId = () => `t-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 /** Makes a new theme from the current look and switches to it. Returns an error to show, if any. */
-export async function addTheme(settings: Settings, update: Update, from?: CustomTheme): Promise<string | null> {
+export async function addTheme(settings: Settings, update: Update, from?: CustomTheme, base: Theme = settings.appearance.theme): Promise<string | null> {
   if (settings.customThemes.length >= MAX_CUSTOM_THEMES) return t("You can keep up to {n} themes. Delete one first.", { n: MAX_CUSTOM_THEMES });
   const n = settings.customThemes.length + 1;
   const theme: CustomTheme = from
     ? { ...from, id: newId(), name: t("{name} copy", { name: from.name }).slice(0, 40) }
-    : { id: newId(), name: t("My theme {n}", { n }), base: settings.appearance.theme, background: "", text: "", muted: "", accent: "", border: "", css: "" };
+    : { id: newId(), name: t("My theme {n}", { n }), base, background: "", text: "", muted: "", accent: "", border: "", css: "" };
   await update((s) => ({ ...s, customThemes: [...s.customThemes, theme], appearance: { ...s.appearance, customTheme: theme.id } }));
   return null;
 }
@@ -46,6 +46,25 @@ export async function addPreset(settings: Settings, update: Update, preset: Them
   const theme: CustomTheme = { ...preset.theme, id: newId(), name: t(preset.name) };
   await update((s) => ({ ...s, customThemes: [...s.customThemes, theme], appearance: { ...s.appearance, customTheme: theme.id } }));
   return null;
+}
+
+/** Saves a theme to a file. Returns what to say, or null if it was cancelled. */
+export async function exportTheme(theme: CustomTheme): Promise<string | null> {
+  const { id: _id, ...rest } = theme;
+  try {
+    return (await ipc.exportSettings(JSON.stringify({ stephscalTheme: 1, theme: rest }, null, 2), "theme")) ? t("Theme exported.") : null;
+  } catch (e) {
+    return typeof e === "string" ? t(e) : t("Something went wrong. Try again.");
+  }
+}
+
+/** Deletes one of your themes; widgets using it go back to the theme underneath. */
+export function deleteTheme(update: Update, theme: CustomTheme) {
+  return update((s) => ({
+    ...s,
+    customThemes: s.customThemes.filter((x) => x.id !== theme.id),
+    appearance: s.appearance.customTheme === theme.id ? { ...s.appearance, customTheme: "", theme: theme.base } : s.appearance,
+  }));
 }
 
 /** Asks for a theme file and adds it. Returns an error to show, or null. */
@@ -101,24 +120,15 @@ export function ThemeMaker({ settings, update, theme }: { settings: Settings; up
     void update((s) => ({ ...s, customThemes: s.customThemes.map((x) => (x.id === theme.id ? { ...x, ...change } : x)) }));
 
   const exportIt = async () => {
-    const { id: _id, ...rest } = theme;
-    try {
-      if (await ipc.exportSettings(JSON.stringify({ stephscalTheme: 1, theme: rest }, null, 2), "theme")) setMessage(t("Theme exported."));
-    } catch (e) {
-      setMessage(typeof e === "string" ? t(e) : t("Something went wrong. Try again."));
-    }
+    const said = await exportTheme(theme);
+    if (said) setMessage(said);
   };
   const applyCss = () => {
     if (!dirty) return;
     edit({ css: draft });
     setApplied(true);
   };
-  const remove = () =>
-    void update((s) => ({
-      ...s,
-      customThemes: s.customThemes.filter((x) => x.id !== theme.id),
-      appearance: { ...s.appearance, customTheme: "", theme: theme.base },
-    }));
+  const remove = () => void deleteTheme(update, theme);
 
   return (
     <Section title={t("Your theme")}>

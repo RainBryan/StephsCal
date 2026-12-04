@@ -1,5 +1,6 @@
 /** Small Fluent-style form controls for the settings window. */
 import { t } from "../i18n";
+import { ColorButton } from "../ui/ColorPicker";
 import type { ReactNode } from "react";
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -104,9 +105,7 @@ export function Swatches({
           onClick={() => onChange(c)}
         />
       ))}
-      <label className={`swatch-btn custom${colors.includes(value) ? "" : " selected"}`} title={t("Custom color")}>
-        <input type="color" value={value || "#ffffff"} aria-label={`${t("Custom color")}: ${label}`} onChange={(e) => onChange(e.target.value)} />
-      </label>
+      <ColorButton className={`swatch-btn custom${colors.includes(value) ? "" : " selected"}`} value={value || "#ffffff"} label={`${t("Custom color")}: ${label}`} onChange={onChange} />
     </div>
   );
 }

@@ -39,13 +39,8 @@ import {
 import { usePause } from "../../lib/pause";
 import { followSlots } from "./followers";
 import { subscribeAlerts, subscribePointer } from "./pointer";
+import { petHasArt, sheetUrl } from "./sheets";
 
-// Sprite sheets: assets/pets/<animal>.png (8 x 10 frames of 64 px), the
-// optional <animal>-moves.png (8 x 8: walking, running, greeting, ...), and
-// the cat's rolling yarn ball (cat-yarn.png, 8 frames of 32 px). See
-// behavior.ts and docs/pet-sprite-prompts.md.
-const SHEETS = import.meta.glob("../../../assets/pets/*.png", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
-const sheetUrl = (file: string) => Object.entries(SHEETS).find(([path]) => path.endsWith(`/${file}.png`))?.[1];
 const YARN_URL = sheetUrl("cat-yarn");
 
 /** Shown size of one frame, in base (unscaled) widget pixels: 64 px art at 2x. */
@@ -99,7 +94,7 @@ const glanceColumn = () => pick([[0, 3], [1, 1], [2, 1], [3, 2], [4, 1], [5, 1],
 export function PetWidget({ options, size, settings }: WidgetProps) {
   const def = widgetRegistry["pet"];
   const rawAnimal = opt<string>(def, options, "animal");
-  const animal: PetAnimal = isPetAnimal(rawAnimal) ? rawAnimal : "panda";
+  const animal: PetAnimal = isPetAnimal(rawAnimal) && petHasArt(rawAnimal) ? rawAnimal : "panda";
   const habits = HABITS[animal];
   const name = opt<string>(def, options, "name");
   const bodyUrl = sheetUrl(animal);
@@ -497,12 +492,13 @@ export function PetWidget({ options, size, settings }: WidgetProps) {
   const glide = level === "smooth" && MOVING.has(state) && fps ? `left ${Math.round(1000 / fps)}ms linear` : undefined;
   const doing: Record<PetState, string> = {
     idle: "sitting",
-    "idle-alt": "playing",
+    "idle-alt": animal === "pug" ? "lounging" : "playing",
     doze: "falling asleep",
     sleep: "asleep",
     "sleep-alt": "asleep",
     wake: "waking up",
-    scared: "startled",
+    // The pug never gets scared: he barks.
+    scared: animal === "pug" ? "barking" : "startled",
     wave: "waving",
     look: "watching your pointer",
     glance: "looking around",

@@ -615,6 +615,7 @@ if (shot === "pets") {
     pet("p3", 0, 760, "row", { animal: "cat", name: "Mochi" }),
     pet("p4", 0, 760, "row", { animal: "yorkie" }),
     pet("p5", 1200, 420, "m", { animal: "chihuahua", name: "Coco" }),
+    pet("p6", 380, 420, "m", { animal: "pug", name: "Biscuit" }),
   ];
   installTauriMock({ settings: s, monitors: [{ id: "main", primary: true, x: 0, y: 0, width: 1920, height: 1080, scale: 1 }], layer: "front" });
 }

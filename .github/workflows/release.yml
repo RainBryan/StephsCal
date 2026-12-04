@@ -66,3 +66,14 @@ jobs:
           prerelease: false
           includeUpdaterJson: true
           args: --config src-tauri/tauri.release.conf.json
+
+      # The updater reads the signature from latest.json, so the separate
+      # .sig file is only clutter on the release page.
+      - name: Remove the .sig files from the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for name in $(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[].name | select(endswith(".sig"))'); do
+            gh release delete-asset "$GITHUB_REF_NAME" "$name" --yes
+          done

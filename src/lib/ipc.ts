@@ -114,6 +114,8 @@ export const ipc = {
   pickPhotoFolder: () => invoke<string | null>("pick_photo_folder"),
   /** Picks a picture for a widget's background; returns the name of StephsCal's copy. */
   pickWidgetPicture: (sticker = false) => invoke<string | null>("pick_widget_picture", { sticker }),
+  /** Lets the user pick a color anywhere on the screen ("#rrggbb"); null if they press Esc. */
+  pickScreenColor: (hint: string) => invoke<string | null>("pick_screen_color", { hint }),
   /** Deletes picture copies nothing uses any more (after removing one of your stickers). */
   prunePictures: () => invoke<void>("prune_pictures"),
   /** Picture file names in a Photo frame widget's folder. */

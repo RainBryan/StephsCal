@@ -1,6 +1,7 @@
 import { t } from "../i18n";
 import type { MonitorSummary } from "../lib/ipc";
 import type { Settings, WidgetInstance } from "../settings/schema";
+import { addMenuItems, type MenuItem } from "../ui/ContextMenu";
 import { layoutMonitorMap, type MapBox } from "./mapLayout";
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
   /** Widget highlighted on both the map and the list. */
   hot: string | null;
   onHot: (id: string | null) => void;
+  /** Right-click menu for a widget's box. */
+  menuFor?: (w: WidgetInstance) => MenuItem[];
 }
 
 /** Tallest the map gets, in CSS pixels. */
@@ -20,7 +23,7 @@ const MAX_HEIGHT = 190;
 const place = (b: MapBox) => ({ left: `${b.left}%`, top: `${b.top}%`, width: `${b.width}%`, height: `${b.height}%` });
 
 /** A glass miniature of every display, numbered, with each widget where it sits. */
-export function MonitorMap({ monitors, widgets, appearance, monitorOf, nameOf, hot, onHot }: Props) {
+export function MonitorMap({ monitors, widgets, appearance, monitorOf, nameOf, hot, onHot, menuFor }: Props) {
   const map = layoutMonitorMap(monitors, widgets, appearance, monitorOf);
   if (map.monitors.length === 0) return null;
   const byId = new Map(widgets.map((w) => [w.id, w]));
@@ -44,6 +47,7 @@ export function MonitorMap({ monitors, widgets, appearance, monitorOf, nameOf, h
                     title={inst ? nameOf(inst) : undefined}
                     onMouseEnter={() => onHot(w.id)}
                     onMouseLeave={() => onHot(null)}
+                    onContextMenu={(e) => inst && menuFor && addMenuItems(e, menuFor(inst))}
                   />
                 );
               })}

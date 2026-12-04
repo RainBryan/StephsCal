@@ -12,6 +12,7 @@ import { WidgetsPage } from "./WidgetsPage";
 import { CalendarsPage } from "./CalendarsPage";
 import { useAppTheme } from "./theme";
 import { BrushIcon, CalendarIcon, GearIcon, GridIcon, InfoIcon, LayersIcon } from "./icons";
+import { ContextMenuProvider } from "../ui/ContextMenu";
 import "./settings.css";
 
 export type PageId = "calendars" | "widgets" | "appearance" | "profiles" | "settings" | "about";
@@ -52,7 +53,10 @@ export function SettingsApp({ initialPage = "calendars", initialSection = "theme
     </button>
   );
 
+  // Right-click menus only where there's something to do (theme tiles, widget,
+  // calendar and profile rows); elsewhere nothing opens.
   return (
+    <ContextMenuProvider tone="settings">
     <div className="settings">
       <TitleBar />
       <nav className="nav" aria-label={t("Pages")}>
@@ -88,5 +92,6 @@ export function SettingsApp({ initialPage = "calendars", initialSection = "theme
         )}
       </main>
     </div>
+    </ContextMenuProvider>
   );
 }

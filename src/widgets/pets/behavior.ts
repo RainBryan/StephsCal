@@ -65,10 +65,10 @@ const ROWS: Record<PetState, number> = {
   trick: 17,
 };
 
-export const PET_ANIMALS = ["panda", "otter", "cat", "yorkie", "chihuahua"] as const;
+export const PET_ANIMALS = ["panda", "otter", "cat", "yorkie", "chihuahua", "pug"] as const;
 export type PetAnimal = (typeof PET_ANIMALS)[number];
 
-export const PET_NAMES: Record<PetAnimal, string> = { panda: msg("Panda"), otter: msg("Otter"), cat: msg("Cat"), yorkie: msg("Yorkie"), chihuahua: msg("Chihuahua") };
+export const PET_NAMES: Record<PetAnimal, string> = { panda: msg("Panda"), otter: msg("Otter"), cat: msg("Cat"), yorkie: msg("Yorkie"), chihuahua: msg("Chihuahua"), pug: msg("Pug") };
 
 export const isPetAnimal = (v: unknown): v is PetAnimal => PET_ANIMALS.includes(v as PetAnimal);
 
@@ -195,6 +195,21 @@ export const HABITS: Record<PetAnimal, Habits> = {
     bored: [20_000, 70_000],
     walkStep: 6,
     runStep: 16,
+  },
+  // A posh little gent: lounges with his paws crossed, naps a lot, barks instead
+  // of getting scared (his "scared" row is a bark), and mostly stays put and
+  // watches your pointer with a head tilt instead of following it.
+  pug: {
+    idle: { rest: 3, alt: 3, glance: 2, wander: 1, sniff: 1, trick: 1.2, sleep: 3 },
+    sleepAlt: 0.5,
+    drowsy: false,
+    chases: false,
+    zoomies: 0.3,
+    curiosity: 0.15,
+    follow: [8_000, 20_000],
+    bored: [25_000, 90_000],
+    walkStep: 4,
+    runStep: 12,
   },
 };
 

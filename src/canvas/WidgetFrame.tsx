@@ -16,6 +16,7 @@ import { ANCHORS, type Anchor, type Rect } from "./layout";
 import { Boundary } from "./Boundary";
 import { ComboBuilder } from "./ComboBuilder";
 import { WidgetOptionsPanel } from "./WidgetOptionsPanel";
+import { addMenuItems } from "../ui/ContextMenu";
 
 interface Props {
   widget: WidgetInstance;
@@ -40,6 +41,9 @@ interface Props {
   onRemove: () => void;
   /** Position buttons: move to one of nine spots on the screen. */
   onPosition: (anchor: Anchor) => void;
+  /** Right-click selects the widget before its menu opens. */
+  onSelect: () => void;
+  onDuplicate: () => void;
 }
 
 const ANCHOR_LABEL: Record<Anchor, string> = {
@@ -119,8 +123,29 @@ export function WidgetFrame(p: Props) {
   const panelClass =
     widget.size === "row" ? ` center${barBelow ? " below" : ""}` : `${panelSide === "left" ? " left" : ""}${panelDir === "up" ? " up" : ""}`;
 
+  // Edit mode only: right-click a widget for the edit bar's actions.
+  const onContextMenu = (e: React.MouseEvent) => {
+    if (!editMode || (e.target as Element).closest(".widget-bar, .position-picker, .options-panel")) return;
+    p.onSelect();
+    const open = (which: "options" | "look") => {
+      setOptionsOpen(which === "options");
+      setLookOpen(which === "look");
+      setPositionOpen(false);
+    };
+    addMenuItems(e, [
+      ...(hasOptions ? [{ label: isCombo ? t("Edit combo") : t("Options"), onSelect: () => open("options") }] : []),
+      ...(decor ? [{ label: t("Look"), onSelect: () => open("look") }] : []),
+      "separator",
+      { label: t("Interactive"), checked: widget.interactive, onSelect: p.onToggleInteractive },
+      { label: t("Locked"), checked: widget.locked, onSelect: p.onToggleLock },
+      { label: t("Duplicate"), onSelect: p.onDuplicate },
+      "separator",
+      { label: t("Remove"), danger: true, onSelect: p.onRemove },
+    ]);
+  };
+
   return (
-    <div className={classes} style={style} {...look.data} data-widget-id={widget.id} onPointerDown={p.onPointerDown}>
+    <div className={classes} style={style} {...look.data} data-widget-id={widget.id} onPointerDown={p.onPointerDown} onContextMenu={onContextMenu}>
       {glass && glassDraw.wallpaper === "shader" && <GlassCanvas rect={rect} look={glass} picture={glassDraw.picture === "shader" && decor ? decor : undefined} />}
       {glass && glassDraw.wallpaper === "svg" && <LiquidGlass rect={rect} look={glass} rim={glassDraw.picture !== "svg"} />}
       {liquid && (look.data["data-tint"] || look.data["data-glass-color"]) && <div className="glass-tint" aria-hidden="true" />}

@@ -19,7 +19,9 @@
   height: 100vh;
   color: var(--text);
   font-size: 14px;
-  user-select: text;
+  /* Like any Windows app: text doesn't highlight when clicked or dragged
+     across. Text boxes are still selectable. */
+  user-select: none;
 }
 
 /* A tad darker than Mica on its own (about #1A1A1D), with a darker sidebar. */
@@ -479,13 +481,6 @@
   position: relative;
   background: conic-gradient(#e66, #eb5, #6c6, #5be, #a7e, #e66);
   overflow: hidden;
-}
-
-.swatch-btn.custom input {
-  position: absolute;
-  inset: -4px;
-  opacity: 0;
-  cursor: pointer;
 }
 
 .confirm {
@@ -1710,6 +1705,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Renaming one of your themes from its right-click menu. */
+.theme-tile.renaming {
+  cursor: default;
+}
+.tile-rename {
+  width: 100%;
+  min-width: 0;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  outline: none;
 }
 
 /* Appearance -> More themes: a row that folds the ready-made themes open. */

@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.9.3 (beta), 2026-12-04
+
+- A new color picker for custom colors: drag a shade and hue, type a hex code, or pick a color from anywhere on your screen (your wallpaper, a web page, any app) with the eyedropper. Click to pick; Esc stops. The old one didn't open from StephsCal's windows
+- StephsCal has its own right-click menu instead of the browser's (Back, Refresh, Print). In edit mode, right-click a widget for its options, look, Interactive, Locked, Duplicate and Remove, or the empty desktop for Add widget, snapping and Done editing. In the Settings window, right-click one of your themes to rename, duplicate, export or delete it (or a built-in theme to start a new one from it), a widget on the Widgets page or its box on the display map for Interactive, Locked, Move to another display and Remove, a calendar for its actions, or a saved profile to apply, update, rename or delete it. Anywhere else nothing opens. Outside edit mode, right-clicking a widget does nothing
+- Duplicate a widget from its right-click menu in edit mode: the copy keeps its look and options
+- A new pet: a pug. He sits like a proper gent or lounges with his paws crossed, naps curled up in a ball or stretched out stiff as a board, barks at error popups instead of getting scared, and mostly stays put watching your pointer with a pug head tilt
+- Widgets and the Settings window no longer highlight text when you click or drag across them
 
 ## 0.9.2 (beta), 2026-12-03
 

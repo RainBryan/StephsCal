@@ -9,6 +9,7 @@
 
 mod calendars;
 mod efficiency;
+mod eyedropper;
 mod i18n;
 mod photos;
 mod pictures;
@@ -1334,6 +1335,7 @@ pub fn run() {
             photos::list_photos,
             pictures::pick_widget_picture,
             pictures::prune_pictures,
+            eyedropper::pick_screen_color,
             calendars::holiday_feeds,
             calendars::add_calendar,
             calendars::update_calendar_link,
