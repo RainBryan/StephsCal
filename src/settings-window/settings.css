@@ -740,9 +740,36 @@
 
 /* A wallpaper-like backdrop so see-through themes are visible on the tile. */
 .tile-wrap {
+  position: relative;
   width: 100%;
   border-radius: 8px;
   background: linear-gradient(160deg, #55708f, #2a3b52);
+}
+
+/* Themes that move say so on their tile, and in the theme maker. */
+.inline-tag {
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+.tile-tag {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  pointer-events: none;
 }
 
 .live-preview {

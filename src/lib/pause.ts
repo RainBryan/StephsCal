@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { paceThemeAnimations } from "./themePace";
 
 /**
  * Whether this canvas is paused (Settings -> Settings -> When to rest), as the
@@ -32,3 +33,23 @@ export function subscribePause(f: () => void): () => void {
 }
 
 export const usePause = () => useSyncExternalStore(subscribePause, getPause, getPause);
+
+/**
+ * Puts the animation level (Settings -> Performance -> Animation) on <html>
+ * as `data-animation`, so themes that move stand still at Light
+ * (themeCss.ts). Battery saver makes it Light too (`light` above). At Normal
+ * their animations run at a gentle frame rate (themePace.ts) unless the
+ * window is resting, when CSS holds them still and nothing ticks.
+ */
+export function useAnimationLevel(level: string | undefined, resting = false) {
+  useEffect(() => {
+    const value = level ?? "normal";
+    document.documentElement.dataset.animation = value;
+    if (value !== "normal" || resting) return;
+    const stop = paceThemeAnimations();
+    return () => {
+      stop();
+      document.documentElement.dataset.animation = value;
+    };
+  }, [level, resting]);
+}

@@ -5,6 +5,7 @@ import { customThemeOf, MAX_CUSTOM_THEMES, MAX_THEME_CSS, THEMES, type CustomThe
 import { Select } from "../ui/Select";
 import type { ThemePreset } from "../widgets/themePresets";
 import { Row, Section, Segmented, Swatches } from "./controls";
+import { isAnimated } from "../widgets/themeCss";
 
 type Update = (change: (s: Settings) => Settings) => Promise<void>;
 
@@ -155,9 +156,13 @@ export function ThemeMaker({ settings, update, theme }: { settings: Settings; up
       </Row>
       <div className="set-row code-row">
         <div className="set-text">
-          <div className="set-label">{t("CSS")}</div>
+          <div className="set-label">
+            {t("CSS")}
+            {isAnimated(theme.css) && <span className="inline-tag">{t("Animated")}</span>}
+          </div>
           <div className="set-hint">
-            {t("For anything else. Use & for the widget itself, and class names like .caption for things inside it. It only changes widgets using this theme, and anything loaded from the internet is removed.")}
+            {t("For anything else. Use & for the widget itself, and class names like .caption for things inside it. It only changes widgets using this theme, and anything loaded from the internet is removed.")}{" "}
+            {t("@keyframes and animation work too; they rest when StephsCal rests and stand still at the Light animation level.")}
           </div>
         </div>
         <textarea

@@ -11,6 +11,7 @@ import { ProfilesPage } from "./ProfilesPage";
 import { WidgetsPage } from "./WidgetsPage";
 import { CalendarsPage } from "./CalendarsPage";
 import { useAppTheme } from "./theme";
+import { useAnimationLevel } from "../lib/pause";
 import { BrushIcon, CalendarIcon, GearIcon, GridIcon, InfoIcon, LayersIcon } from "./icons";
 import { ContextMenuProvider } from "../ui/ContextMenu";
 import "./settings.css";
@@ -33,6 +34,8 @@ export function SettingsApp({ initialPage = "calendars", initialSection = "theme
   // Before anything renders, so every t() below speaks the chosen language.
   setLanguage(settings?.general.language);
   useAppTheme(settings?.general.appTheme);
+  // The Appearance preview moves like the widgets do.
+  useAnimationLevel(settings?.general.petAnimation);
 
   // First run: the setup guide takes over the whole window.
   if (settings && !settings.general.setupDone) {

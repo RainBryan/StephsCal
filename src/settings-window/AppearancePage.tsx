@@ -11,6 +11,7 @@ import { ThemeStyle } from "../widgets/ThemeStyle";
 import { addPreset, addTheme, deleteTheme, exportTheme, importTheme, ThemeMaker } from "./ThemeMaker";
 import { addMenuItems } from "../ui/ContextMenu";
 import { THEME_PRESETS } from "../widgets/themePresets";
+import { isAnimated } from "../widgets/themeCss";
 import { ChevronIcon } from "./icons";
 import { SAMPLE_WALLPAPER } from "../widgets/glass/sampleWallpaper";
 
@@ -126,6 +127,7 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
                 >
                   Aa
                 </span>
+                {isAnimated(ct.css) && <span className="tile-tag">{t("Animated")}</span>}
               </span>
             );
             if (renaming === ct.id)
@@ -249,6 +251,7 @@ export function AppearancePage({ settings, update, sampleCalendar }: Props) {
                 <span className="tile-swatch" style={{ background: p.swatch, color: p.ink }}>
                   Aa
                 </span>
+                {isAnimated(p.theme.css) && <span className="tile-tag">{t("Animated")}</span>}
               </span>
               <span className="tile-name">{t(p.name)}</span>
             </button>

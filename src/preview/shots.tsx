@@ -13,6 +13,7 @@ import type { CalendarEvent } from "../calendar/ics";
 import { DEFAULT_DECOR, defaultSettings, FONT_STACKS, SIZE_PX, type CustomTheme, type Decor, type FrameEdge, type Settings, type Theme, type WidgetInstance, type WidgetSize } from "../settings/schema";
 import { widgetLook } from "../widgets/look";
 import { ThemeStyle } from "../widgets/ThemeStyle";
+import { isAnimated } from "../widgets/themeCss";
 import { widgetRegistry, type WidgetOptions } from "../widgets/registry";
 import { COMBO_PRESETS, comboSize, serializeCombo } from "../widgets/combo/model";
 import { EventPopover, PinnedEventCard } from "../canvas/EventPopover";
@@ -258,7 +259,24 @@ function MoreThemes() {
   return (
     <Wallpaper style={{ display: "grid", placeItems: "center" }}>
       <div style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(4, 332px)", gap: "34px 44px", justifyContent: "center" }}>
-        {THEME_PRESETS.map((p, i) => (
+        {THEME_PRESETS.filter((p) => !isAnimated(p.theme.css)).map((p, i) => (
+          <div key={p.key}>
+            <div style={themeLabel}>{p.name}</div>
+            <W type={types[i]} size="m" custom={preset(p.key)} />
+          </div>
+        ))}
+      </div>
+    </Wallpaper>
+  );
+}
+
+/** The ready-made themes that move (record frames of it for the README). */
+function AnimatedThemes() {
+  const types = ["agenda", "month-next", "clock-next", "up-next", "month-next", "agenda"];
+  return (
+    <Wallpaper style={{ display: "grid", placeItems: "center" }}>
+      <div style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(3, 332px)", gap: "34px 44px", justifyContent: "center" }}>
+        {THEME_PRESETS.filter((p) => isAnimated(p.theme.css)).map((p, i) => (
           <div key={p.key}>
             <div style={themeLabel}>{p.name}</div>
             <W type={types[i]} size="m" custom={preset(p.key)} />
@@ -713,6 +731,7 @@ const views: Record<string, () => ReactNode> = {
   cute: () => <Cute />,
   demo: () => <Demo parts={DEMO_PARTS} />,
   "more-themes": () => <MoreThemes />,
+  "animated-themes": () => <AnimatedThemes />,
   social: () => <Social />,
   combos: () => <Combos />,
   details: () => <Details />,

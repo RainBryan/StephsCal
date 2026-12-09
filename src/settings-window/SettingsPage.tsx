@@ -105,10 +105,10 @@ function PerformanceSection({ settings, update, setGeneral }: Props & { setGener
     { id: "high", name: t("High"), hint: t("Fastest, smoothest pets"), icon: <BoltIcon /> },
     { id: "custom", name: t("Custom"), hint: t("Choose each one yourself"), icon: <SlidersIcon /> },
   ];
-  const summary = t("Calendars every {refresh} · display checks every {display} s · {pets} pets", {
+  const summary = t("Calendars every {refresh} · display checks every {display} s · {animation} animation", {
     refresh: refreshLabel(g.defaultRefresh),
     display: g.displayCheckSeconds,
-    pets: t(ANIMATION_LABELS[g.petAnimation]).toLowerCase(),
+    animation: t(ANIMATION_LABELS[g.petAnimation]).toLowerCase(),
   });
 
   return (
@@ -169,9 +169,9 @@ function PerformanceSection({ settings, update, setGeneral }: Props & { setGener
               options={POINTER_CHECK_CHOICES.map((ms) => ({ value: ms as number, label: t(POINTER_LABELS[ms]) }))}
             />
           </Row>
-          <Row label={t("Pet animation")} hint={t("Light plays fewer frames a second and uses the least power. Smooth glides pets between steps")}>
+          <Row label={t("Animation")} hint={t("Light plays fewer pet frames a second and keeps animated themes still, using the least power. Smooth glides pets between steps and moves animated themes at your monitor's full frame rate")}>
             <Segmented
-              label={t("Pet animation")}
+              label={t("Animation")}
               value={g.petAnimation}
               onChange={(v) => void setGeneral("petAnimation", v)}
               options={PET_ANIMATIONS.map((a) => ({ value: a, label: t(ANIMATION_LABELS[a]) }))}
@@ -188,7 +188,7 @@ function PerformanceSection({ settings, update, setGeneral }: Props & { setGener
         </Row>
       </div>
       <p className="note section-note">
-        {t("That's everything that runs in the background. Clocks update once a minute, pets animate a few frames a second (slower while they nap), and StephsCal checks for app updates every 6 hours whatever you choose here.")}
+        {t("That's everything that runs in the background. Clocks update once a minute, pets animate a few frames a second (slower while they nap), animated themes move slowly on the graphics card, and StephsCal checks for app updates every 6 hours whatever you choose here.")}
       </p>
     </section>
   );

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Themes that move: six new ready-made themes in Appearance → More themes, marked "Animated" on their tiles. Sakura drift (petals falling), Twinkle night (twinkling stars and a shooting star now and then), Drifting clouds, Soda pop (rising bubbles), Snow day (falling snow) and Aurora (shifting northern lights). They move slowly, behind your events, at a gentle 30 frames a second (your monitor's full rate on High), and rest whenever StephsCal rests (a full-screen app, a covered desktop, a locked PC, battery saver). Measured at Medium: well under 1% CPU and GPU
+- Your own themes can move too: `@keyframes` and `animation` work in the theme maker's CSS box, and each theme's animations are kept apart from the others'
+- "Pet animation" under Settings → Performance is now "Animation" and covers animated themes as well: they stand still at Light, and when Windows' animation effects are off
+
 ## 0.9.3 (beta), 2026-12-04
 
 - A new color picker for custom colors: drag a shade and hue, type a hex code, or pick a color from anywhere on your screen (your wallpaper, a web page, any app) with the eyedropper. Click to pick; Esc stops. The old one didn't open from StephsCal's windows

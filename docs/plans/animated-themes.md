@@ -1,6 +1,6 @@
 # Plan: animated themes
 
-For the first update after the public release. Status: planned, not started.
+For the first update after the public release. Status: built and measured (engine, setting, tags, the 6 themes, frame-rate pacing). Not done yet: the animated README picture.
 
 ## Goal
 
@@ -57,7 +57,23 @@ These keep them cheap. Check them in review:
 - Nothing flashes or blinks faster than once a second.
 - Text stays readable: moving things sit behind the text or around the edges, and they're soft.
 
-## Measuring (on the real desktop, with your OK first)
+## Measured (2026-12-08)
+
+Release build, embedded, 6 medium widgets (3 per monitor), two 1920x1080 monitors (164 Hz and 60 Hz), RTX 5080, 28 threads, efficiency mode off. Task Manager-style figures for StephsCal and its WebView2 processes, 40 s each after 25 s to settle. A still theme measured 0.02-0.06% CPU, 0% GPU, about 125 MB.
+
+| | CPU | GPU | Memory |
+| --- | --- | --- | --- |
+| Animated, browser-driven (first try, any level but Light) | 0.6-0.8% | 1.9-2.6% | +1-9 MB |
+| Animated, Medium, paced at 30 fps (shipped) | 0.25-0.42% | 0.34-0.67% | +7-14 MB |
+| Animated, High (Smooth: full refresh rate) | 0.82% | 2.13% | +5 MB |
+| Animated, Light | same as still | 0% | same |
+| Animated, Medium, desktop covered (resting) | 0.02% | 0% | same |
+
+The first try ran every animation at the monitor's refresh rate (164 frames a second here) and missed the GPU target, so at Normal the app now moves theme animations itself, 30 times a second (`src/lib/themePace.ts`): about 3x less CPU and 5x less GPU. A `steps()` test in CSS gave similar savings but loses easing and wouldn't cover your own themes. Aurora (big soft layers) costs the most; Sakura drift and Snow day the least. Animations stop while covered and start again after.
+
+### How it was measured
+
+
 
 - Two monitors, 6 widgets on an animated theme, embedded behind the icons, with and without Wallpaper Engine.
 - Task Manager, StephsCal processes, before vs after, at Low, Medium and High:

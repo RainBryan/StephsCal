@@ -3,7 +3,7 @@ import { useCalendars } from "../calendar/useCalendars";
 import { ipc, on, windowLabel, type CanvasInfo, type PlacementStatus, type PxRect, type WallpaperInfo } from "../lib/ipc";
 import { activePins, effectiveScale, isAutoPlaced, MAX_MY_STICKERS, MAX_PINNED_EVENTS, migrate, widgetPx, type PinnedEvent, type Settings, type WidgetInstance, type WidgetSize } from "../settings/schema";
 import { setCanvasOrigin } from "../lib/canvasOrigin";
-import { setPause, type Pause } from "../lib/pause";
+import { setPause, useAnimationLevel, type Pause } from "../lib/pause";
 import { useNow } from "../lib/useNow";
 import { widgetRegistry, type WidgetOptions } from "../widgets/registry";
 import { EditToolbar } from "./EditToolbar";
@@ -108,9 +108,11 @@ export function Canvas() {
   useEffect(() => {
     const now = editMode ? null : paused;
     setPause(now);
-    // Stickers' twinkle (CSS) stops too.
+    // Stickers' twinkle and theme animations (CSS) stop too.
     document.documentElement.dataset.paused = now?.widgets ? "1" : "0";
   }, [editMode, paused]);
+  // Themes that move stand still at Light, or on battery saver, and while resting.
+  useAnimationLevel(!editMode && paused?.light ? "light" : settings?.general.petAnimation, !editMode && Boolean(paused?.widgets));
 
   // Esc closes the gallery first, then leaves edit mode.
   useEffect(() => {

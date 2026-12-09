@@ -44,7 +44,8 @@ StephsCal is short for *Steph's Calendar*. I made this for my gorgeous wife Step
 - **Make it yours:** 8 themes, accent color, opacity, roundness, fonts (30+ built in), today-marker style and much more
 - **Liquid glass:** four glass styles that bend and frost your wallpaper behind each widget, each with its own sliders. Over Wallpaper Engine or Lively it turns into clear glass
 - **Any color:** tint every widget's background pink, black, red or anything else, or give one widget its own color
-- **12 ready-made themes** like Taped paper, Notebook, Strawberry milk, Cloud nine, Starry night and Retro terminal, each one a starting point you can change
+- **18 ready-made themes** like Taped paper, Notebook, Strawberry milk, Cloud nine, Starry night and Retro terminal, each one a starting point you can change
+- **Animated themes:** falling sakura petals, snow, rising soda bubbles, drifting clouds, twinkling stars and an aurora, moving gently behind your events and resting whenever StephsCal rests
 - **Your own themes:** pick the colors, add your own CSS for anything else, and share themes as files
 - **Cute extras:** ribbon and lace frames, a picture behind any widget, pixel stickers (or your own pictures as stickers) and a font per widget
 - **Lives behind your desktop icons**, or floats just above the wallpaper. Works with Wallpaper Engine and Lively
@@ -71,7 +72,7 @@ Make it cute: ribbon, lace, cloud and pixel-heart frames, stickers and cute font
 
 ![Kawaii widgets: ribbon and bow, heart lace, clouds and sparkles, pixel hearts with stickers, and Strawberry milk, Cloud nine, Lavender dream and Mint choco themes](docs/screenshots/cute.png)
 
-Twelve ready-made themes to start from (Appearance → More themes). Pick one and change anything about it:
+Ready-made themes to start from (Appearance → More themes), six of them animated. Pick one and change anything about it:
 
 ![Ready-made themes: Taped paper, Notebook, Strawberry milk, Cloud nine, Lavender dream, Mint choco, Peach soda, Bubblegum, Sakura, Lemonade, Starry night and Retro terminal](docs/screenshots/more-themes.png)
 
