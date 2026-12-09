@@ -52,6 +52,20 @@ const moving = (before: string, after: string) => `.widget-body {
 ${layer("before", before)}
 ${layer("after", after)}`;
 
+/**
+ * Drawn sprites falling in a layer `inset: -FALL px` above the widget: each
+ * `[sprite, x, y, width]` repeats every FALL px down to the tallest widget
+ * (t4, 680 px), so moving the layer down FALL px loops seamlessly. Sprites
+ * come from assets/theme-sprites through `--sprite-*` (widgets.css).
+ */
+const FALL = 180;
+const falling = (sprites: [string, string, number, number][]) =>
+  sprites
+    .flatMap(([sprite, x, y, w]) =>
+      [0, 1, 2, 3, 4].map((k) => `var(--sprite-${sprite}) ${x} ${y + k * FALL}px / ${w}px auto no-repeat`),
+    )
+    .join(",\n    ");
+
 /** Gingham: two crossing stripes of `c` over `bg`. */
 const gingham = (c: string, bg: string) => `repeating-linear-gradient(0deg, ${c} 0 12px, transparent 12px 24px),
     repeating-linear-gradient(90deg, ${c} 0 12px, transparent 12px 24px),
@@ -341,7 +355,7 @@ ${font(MONO)}`,
   {
     key: "sakura-drift",
     name: msg("Sakura drift"),
-    swatch: "radial-gradient(ellipse 6px 4px at 78% 30%, #ffb3c8 97%, transparent), radial-gradient(ellipse 5px 3px at 40% 62%, #ffc6d6 97%, transparent), radial-gradient(ellipse 4px 3px at 20% 22%, #ffc6d6 97%, transparent), linear-gradient(#fff6f8, #ffe6ee)",
+    swatch: "var(--sprite-sakura-1) 14% 24% / 13px auto no-repeat, var(--sprite-sakura-7) 28% 78% / 14px auto no-repeat, var(--sprite-sakura-2) 84% 82% / 12px auto no-repeat, linear-gradient(#fff6f8, #ffe6ee)",
     ink: "#6a3d4d",
     theme: {
       base: "paper", background: "#fff3f6", text: "#6a3d4d", muted: "#a77486", accent: "#e8799c", border: "",
@@ -352,21 +366,17 @@ ${font(MONO)}`,
   box-shadow: ${SHADOW};
 }
 ${font(QUICKSAND)}
-${moving(`  inset: -180px -12px 0;
+${moving(`  inset: -${FALL}px -12px 0;
   background:
-    radial-gradient(ellipse 10px 6.5px at 18% 30px, #ffb0c6 96%, transparent),
-    radial-gradient(ellipse 8px 5px at 74% 112px, #ffbfd1 96%, transparent);
-  background-size: 100% 180px;
-  animation: fall 19s linear infinite, sway 5s ease-in-out infinite alternate;`, `  inset: -180px -12px 0;
+    ${falling([["sakura-1", "18%", 30, 18], ["sakura-3", "74%", 112, 15], ["sakura-7", "48%", 160, 17], ["sakura-6", "30%", 96, 16]])};
+  animation: fall 19s linear infinite, sway 5s ease-in-out infinite alternate;`, `  inset: -${FALL}px -12px 0;
   background:
-    radial-gradient(ellipse 7px 4.5px at 44% 64px, #ffc9d8 96%, transparent),
-    radial-gradient(ellipse 8px 5px at 90% 150px, #ffb7cb 96%, transparent);
-  background-size: 100% 180px;
+    ${falling([["sakura-2", "40%", 64, 15], ["sakura-5", "90%", 150, 16], ["sakura-8", "8%", 100, 17], ["sakura-4", "64%", 6, 13]])};
   opacity: 0.9;
   animation: fall 27s linear -9s infinite, sway 7s ease-in-out -3s infinite alternate;`)}
 @keyframes fall {
   from { translate: 0 0; }
-  to { translate: 0 180px; }
+  to { translate: 0 ${FALL}px; }
 }
 @keyframes sway {
   from { transform: translateX(-7px); }

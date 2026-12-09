@@ -1,3 +1,16 @@
+/* Drawn sprites for animated themes (scripts/cut-theme-sprites.py). Theme CSS
+   can't load files, so it reaches these bundled pictures through variables. */
+:root {
+  --sprite-sakura-1: url("../../assets/theme-sprites/sakura-1.png");
+  --sprite-sakura-2: url("../../assets/theme-sprites/sakura-2.png");
+  --sprite-sakura-3: url("../../assets/theme-sprites/sakura-3.png");
+  --sprite-sakura-4: url("../../assets/theme-sprites/sakura-4.png");
+  --sprite-sakura-5: url("../../assets/theme-sprites/sakura-5.png");
+  --sprite-sakura-6: url("../../assets/theme-sprites/sakura-6.png");
+  --sprite-sakura-7: url("../../assets/theme-sprites/sakura-7.png");
+  --sprite-sakura-8: url("../../assets/theme-sprites/sakura-8.png");
+}
+
 /* Widget content. Colors come from the theme variables on .widget
    (--text, --muted, --accent); --fs is 1px x the user's text size, so every
    font size below is written as calc(var(--fs) * N). Layout is for the base

@@ -1,13 +1,14 @@
 # Theme sprite prompts
 
-Prompts for the small pictures the animated ready-made themes drift across a widget: sakura petals for **Sakura drift** and snowflakes for **Snow day** (both are drawn with CSS shapes today). Two more sheets are optional, for **Twinkle night** and **Soda pop**.
+Prompts for the small pictures the animated ready-made themes drift across a widget: sakura petals for **Sakura drift** (done: `assets/theme-sprites/sakura-*.png`) and snowflakes for **Snow day** (still drawn with CSS shapes). Two more sheets are optional, for **Twinkle night** and **Soda pop**.
 
 Make each sheet with an image generator (ChatGPT works), save it as a PNG under the name given, and hand it over. Each prompt stands on its own: paste it as is.
 
 ## How the sheets are used
 
 - Every sheet is **1024 × 512 px**: 4 columns × 2 rows of **256 × 256** cells, one sprite per cell, on a flat **pure green (#00FF00)** background, like the sticker sheet.
-- They're cut apart like the stickers (`scripts/cut-stickers.py`): hard edge, green-tinted edge pixels repainted, shrunk with premultiplied alpha. Each sprite becomes `assets/theme-sprites/<sheet>-<n>.png` at 64 px.
+- A truly transparent PNG is best (the sakura sheet was one): `python scripts/cut-theme-sprites.py <sheet> <name>` finds each sprite by its alpha, keeps the soft edges and shrinks it with premultiplied alpha, so each becomes `assets/theme-sprites/<name>-<n>.png` (longest side 96 px). The script refuses a sheet without a transparent background; a green sheet would need a green-key step added first.
+- Then add `--sprite-<name>-<n>` to the `:root` block at the top of `src/widgets/widgets.css`.
 - On screen a sprite is only 10 to 28 px, so shapes must stay clear when tiny: simple silhouettes, soft shading, no thin details.
 - They're bundled with the app. Theme CSS still can't load anything (no `url()`), so the ready-made themes will reach them through CSS variables the app sets, like `var(--sprite-sakura-1)`. Nothing is fetched from the network.
 
