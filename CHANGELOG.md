@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.4 (beta), 2026-12-09
 
 - Themes that move: six new ready-made themes in Appearance → More themes, marked "Animated" on their tiles. Sakura drift (drawn cherry blossom petals and flowers falling), Twinkle night (twinkling stars and a shooting star now and then), Drifting clouds, Soda pop (rising bubbles), Snow day (falling snow) and Aurora (shifting northern lights). They move slowly, behind your events, at a gentle 30 frames a second (your monitor's full rate on High), and rest whenever StephsCal rests (a full-screen app, a covered desktop, a locked PC, battery saver). Measured at Medium: well under 1% CPU and GPU
 - Your own themes can move too: `@keyframes` and `animation` work in the theme maker's CSS box, and each theme's animations are kept apart from the others'

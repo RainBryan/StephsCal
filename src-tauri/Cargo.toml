@@ -1,6 +1,6 @@
 [package]
 name = "stephscal"
-version = "0.9.3"
+version = "0.9.4"
 description = "Calendar widgets that live on your Windows desktop"
 authors = ["StephsCal contributors"]
 license = "MIT"
