@@ -5,6 +5,7 @@ import { Select } from "../ui/Select";
 import { ipc } from "../lib/ipc";
 import { Range } from "./LookPanel";
 import { StickerPicker } from "./StickerPicker";
+import { MyVersesField, VersePickerField } from "./VerseFields";
 
 interface Props {
   fields: OptionField[];
@@ -23,7 +24,8 @@ export function WidgetOptionsPanel({ fields, values, calendars, placement, onCha
 
   // Countdown: only show the fields for the chosen mode.
   const mode = values.mode ?? fields.find((f) => f.key === "mode")?.default;
-  const visible = fields.filter((f) => !(mode === "event" && f.key === "date") && !(mode === "date" && f.key === "query"));
+  const all: WidgetOptions = { ...Object.fromEntries(fields.map((f) => [f.key, f.default])), ...values };
+  const visible = fields.filter((f) => !(mode === "event" && f.key === "date") && !(mode === "date" && f.key === "query") && (!f.showIf || f.showIf(all)));
 
   return (
     <div className={`options-panel${placement}`} role="dialog" aria-label={t("Widget options")}>
@@ -60,6 +62,10 @@ export function WidgetOptionsPanel({ fields, values, calendars, placement, onCha
             </div>
           ) : f.type === "sticker" ? (
             <StickerPicker value={String(val(f))} onPick={(kind) => set(f.key, kind)} />
+          ) : f.type === "verse" ? (
+            <VersePickerField label={t(f.label)} values={all} value={String(val(f))} onPick={(v) => set(f.key, v)} />
+          ) : f.type === "my-verses" ? (
+            <MyVersesField onAdded={(id) => all.change === "keep" && set("pick", id)} />
           ) : f.type === "angle" ? (
             <Range label={t(f.label)} hideLabel value={Number(val(f)) || 0} min={-180} max={180} step={5} unit="°" onChange={(v) => set(f.key, v)} />
           ) : f.type === "calendar" ? (

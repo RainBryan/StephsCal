@@ -619,6 +619,81 @@
   color: var(--ui-muted);
 }
 
+/* Verse: your own verses and the kept verse. */
+.op-verses {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.op-verse-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.op-verse-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 4px 0 8px;
+  border-radius: 6px;
+  background: var(--ui-fill);
+  color: var(--ui-text);
+}
+
+.op-verse-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.op-verse-remove {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.op-verse-remove:hover {
+  background: var(--ui-fill-hover);
+  color: var(--ui-text);
+}
+
+.op-field textarea.text.op-verse-text {
+  height: auto;
+  padding: 6px 8px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.op-verses .btn-tool {
+  align-self: flex-start;
+}
+
+.op-verses .btn-tool:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.op-note {
+  color: var(--ui-muted);
+}
+
 /* ---- Look panel (font, frame, picture, stickers) ---- */
 .look-panel {
   width: 300px;
@@ -827,3 +902,13 @@
   background: conic-gradient(#e66, #eb5, #6c6, #5be, #a7e, #e66);
 }
 
+
+/* Look panel: Card / No card under the theme. */
+.look-card {
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+.look-card button {
+  padding: 0 10px;
+}

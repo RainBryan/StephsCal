@@ -9,7 +9,7 @@
 
 import { msg, t } from "../i18n";
 
-export const SETTINGS_VERSION = 21;
+export const SETTINGS_VERSION = 22;
 
 export type PlacementMode = "embedded" | "floating";
 /** Glass theme styles (v20): flat tint, SVG liquid glass, shader liquid glass, clear shader glass. */
@@ -43,6 +43,7 @@ export type FontChoice =
   | "poppins"
   | "playfair"
   | "merriweather"
+  | "crimson"
   | "nunito"
   | "quicksand"
   | "fredoka"
@@ -52,7 +53,7 @@ export type FontChoice =
   | "patrick-hand"
   | "pacifico"
   | "pixelify";
-export const FONTS: readonly FontChoice[] = ["segoe", "arial", "calibri", "verdana", "tahoma", "trebuchet", "candara", "bahnschrift", "georgia", "cambria", "times", "comic", "segoe-print", "cascadia", "consolas", "inter", "roboto", "open-sans", "lato", "montserrat", "poppins", "playfair", "merriweather", "nunito", "quicksand", "fredoka", "baloo", "comfortaa", "mochiy", "patrick-hand", "pacifico", "pixelify"];
+export const FONTS: readonly FontChoice[] = ["segoe", "arial", "calibri", "verdana", "tahoma", "trebuchet", "candara", "bahnschrift", "georgia", "cambria", "times", "comic", "segoe-print", "cascadia", "consolas", "inter", "roboto", "open-sans", "lato", "montserrat", "poppins", "playfair", "merriweather", "crimson", "nunito", "quicksand", "fredoka", "baloo", "comfortaa", "mochiy", "patrick-hand", "pacifico", "pixelify"];
 /** Where a font comes from: shipped with Windows, or built into StephsCal (src/fonts.ts, never downloaded). */
 export type FontGroup = "Windows" | "Popular" | "Cute";
 /** CSS stacks, each falling back to a Windows font. */
@@ -80,6 +81,7 @@ export const FONT_STACKS: Record<FontChoice, { label: string; group: FontGroup; 
   poppins: { label: 'Poppins', group: 'Popular', body: 'Poppins, "Segoe UI", sans-serif', display: 'Poppins, "Segoe UI", sans-serif' },
   playfair: { label: 'Playfair Display', group: 'Popular', body: '"Playfair Display Variable", Georgia, serif', display: '"Playfair Display Variable", Georgia, serif' },
   merriweather: { label: 'Merriweather', group: 'Popular', body: '"Merriweather Variable", Georgia, serif', display: '"Merriweather Variable", Georgia, serif' },
+  crimson: { label: 'Crimson Pro', group: 'Popular', body: '"Crimson Pro Variable", Georgia, serif', display: '"Crimson Pro Variable", Georgia, serif' },
   nunito: { label: 'Nunito', group: 'Cute', body: '"Nunito Variable", "Segoe UI", sans-serif', display: '"Nunito Variable", "Segoe UI", sans-serif' },
   quicksand: { label: 'Quicksand', group: 'Cute', body: '"Quicksand Variable", "Segoe UI", sans-serif', display: '"Quicksand Variable", "Segoe UI", sans-serif' },
   fredoka: { label: 'Fredoka', group: 'Cute', body: '"Fredoka Variable", "Segoe UI", sans-serif', display: '"Fredoka Variable", "Segoe UI", sans-serif' },
@@ -173,6 +175,18 @@ export type StickerSpot = (typeof STICKER_SPOTS)[number];
 export const MAX_STICKERS = 6;
 /** How many of your own stickers StephsCal keeps. */
 export const MAX_MY_STICKERS = 60;
+/** Verses you added for the Verse widget (v22). */
+export const MAX_MY_VERSES = 60;
+export const MAX_VERSE_TEXT = 1200;
+export const MAX_VERSE_REF = 80;
+
+/** A verse you typed or pasted yourself (any translation you own a copy of). */
+export interface MyVerse {
+  id: string;
+  /** Free text, like "1 Corinthians 13:4–7 (NKJV)". */
+  ref: string;
+  text: string;
+}
 
 export interface Sticker {
   /** A built-in sticker (src/widgets/decor/stickers.ts), or "my:<picture name>" for one you added. */
@@ -211,6 +225,10 @@ export interface Decor {
   tint: string;
   /** Its own tint strength, 5-100 %; null = the Appearance strength (v21). */
   tintStrength: number | null;
+  /** Its own theme: "" = the Appearance theme, a built-in theme, or one of yours (a custom theme id) (v22). */
+  theme: string;
+  /** false = no card: no background, border or shadow, just the content on the desktop (v22). */
+  card: boolean;
 }
 
 export const DEFAULT_DECOR: Decor = {
@@ -227,6 +245,8 @@ export const DEFAULT_DECOR: Decor = {
   stickers: [],
   tint: "",
   tintStrength: null,
+  theme: "",
+  card: true,
 };
 
 /** A widget's decor with every field filled in. */
@@ -267,6 +287,9 @@ function decor(v: unknown): Decor | undefined {
     // v21: new.
     tint: v.tint === "none" ? "none" : v.tint === "" ? "" : color(v.tint, ""),
     tintStrength: typeof v.tintStrength === "number" ? Math.round(num(v.tintStrength, 30, 5, 100)) : null,
+    // v22: new.
+    theme: typeof v.theme === "string" && ((THEMES as readonly string[]).includes(v.theme) || /^t-[a-z0-9]{1,24}$/.test(v.theme)) ? v.theme : "",
+    card: v.card !== false,
   };
 }
 
@@ -477,6 +500,8 @@ export interface Settings {
   myStickers: string[];
   /** Widget themes you made (v21). */
   customThemes: CustomTheme[];
+  /** Verses you added for the Verse widget (v22). */
+  myVerses: MyVerse[];
 }
 
 /**
@@ -618,6 +643,7 @@ export function defaultSettings(): Settings {
     pinnedEvents: [],
     myStickers: [],
     customThemes: [],
+    myVerses: [],
   };
 }
 
@@ -876,7 +902,25 @@ export function migrate(raw: unknown): Settings {
           .filter((t, i, all) => all.findIndex((u) => u.id === t.id) === i)
           .slice(0, MAX_CUSTOM_THEMES)
       : [],
+    // v22: new. Each id once.
+    myVerses: Array.isArray(raw.myVerses)
+      ? raw.myVerses
+          .map(myVerseOf)
+          .filter((v): v is MyVerse => v !== null)
+          .filter((v, i, all) => all.findIndex((u) => u.id === v.id) === i)
+          .slice(0, MAX_MY_VERSES)
+      : [],
   };
+}
+
+/** A clean MyVerse, or null when there's no usable text. */
+export function myVerseOf(raw: unknown): MyVerse | null {
+  if (!raw || typeof raw !== "object") return null;
+  const r = raw as Record<string, unknown>;
+  const id = typeof r.id === "string" && /^v-[a-z0-9]{1,24}$/.test(r.id) ? r.id : null;
+  const text = typeof r.text === "string" ? r.text.replace(/\s+/g, " ").trim().slice(0, MAX_VERSE_TEXT) : "";
+  const ref = typeof r.ref === "string" ? r.ref.replace(/\s+/g, " ").trim().slice(0, MAX_VERSE_REF) : "";
+  return id && text ? { id, ref, text } : null;
 }
 
 /**

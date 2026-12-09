@@ -88,7 +88,7 @@ export function WidgetFrame(p: Props) {
   // bend: not with a live wallpaper) and the widget's own picture, if it has one.
   const backdrop = useContext(BackdropContext);
   // Glass styles (compose.ts glassRender): what's drawn behind the content and how the photo is shown.
-  const glassStyle = look.theme === "glass" && !def?.bare ? a.glassStyle : "classic";
+  const glassStyle = look.theme === "glass" && !def?.bare && decor?.card !== false ? a.glassStyle : "classic";
   const glass = glassStyle !== "classic" ? { width: rect.width, height: rect.height, radius: a.radius * scale, scale, appearance: a } : undefined;
   const glassDraw = glassRender(glassStyle, glass ? glassShaderAvailable() : false, backdrop !== null, Boolean(decor?.image));
   const liquid = glassDraw.wallpaper !== "none" || glassDraw.picture !== "plain";
@@ -272,7 +272,7 @@ export function WidgetFrame(p: Props) {
 
       {showBar && lookOpen && decor && (
         <div onPointerDown={stop}>
-          <LookPanel decor={decor} defaultFont={a.font} accent={a.accent} appearanceTint={a.tintStrength} placement={panelClass} onChange={p.onDecor} onClose={() => setLookOpen(false)} />
+          <LookPanel decor={decor} customThemes={settings.customThemes} appearanceTheme={settings.appearance} defaultFont={a.font} accent={a.accent} appearanceTint={a.tintStrength} placement={panelClass} onChange={p.onDecor} onClose={() => setLookOpen(false)} />
         </div>
       )}
 

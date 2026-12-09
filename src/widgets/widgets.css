@@ -999,6 +999,33 @@
 
 /* ---- #17 Pet ------------------------------------------------------------ */
 
+/* No card (Look -> Card): any widget, just its content on the desktop. A soft
+   halo in the theme's own background color keeps the text readable on any
+   wallpaper. Theme layers (animated themes' pseudo-elements) go too. */
+.widget[data-card="off"] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  text-shadow:
+    0 0 1px rgba(var(--surface), 0.55),
+    0 1px 6px rgba(var(--surface), 0.6);
+}
+
+.widget[data-card="off"]::before,
+.widget[data-card="off"]::after,
+.widget[data-card="off"] > .widget-body::before,
+.widget[data-card="off"] > .widget-body::after,
+.widget[data-card="off"] > .glass-tint {
+  display: none !important;
+}
+
+.widget[data-card="off"].is-editing {
+  outline: 1.5px dashed rgba(255, 255, 255, 0.55);
+  outline-offset: -1px;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
 /* Frameless widgets: just the content on the desktop, a dashed outline while editing. */
 .widget.bare {
   background: transparent !important;
@@ -1207,4 +1234,101 @@
     transform: scale(0.88);
     opacity: 0.75;
   }
+}
+
+/* ---- Verse ----------------------------------------------------------- */
+
+.verse {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+/* The text sizes itself: --vs is set by VerseWidget until everything fits. */
+.verse-words {
+  margin: 0;
+  font-family: var(--font-display, var(--font));
+  font-size: calc(var(--fs) * var(--vs, 15));
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Book: the reference as a bold heading, the verse below it. */
+.verse-fit {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.verse-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.45em;
+  margin-bottom: 0.35em;
+  font-family: var(--font-display, var(--font));
+  font-size: calc(var(--fs) * var(--vs, 15) * 1.32);
+  line-height: 1.15;
+}
+
+.verse-head-ref {
+  font-weight: 700;
+}
+
+.verse-head .verse-version {
+  font-size: 0.5em;
+  font-weight: 600;
+}
+
+.verse-ref-only .verse-fit {
+  align-items: center;
+  text-align: center;
+}
+
+.verse-ref-only .verse-head {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+/* Quote: the verse beside an accent line, the reference below. */
+.verse-text {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 11px;
+  border-left: 2px solid var(--accent);
+}
+
+.verse-ref {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  padding-left: 13px;
+  font-size: calc(var(--fs) * 10.5);
+  white-space: nowrap;
+}
+
+.verse-where {
+  font-weight: 600;
+  color: var(--accent-ink, var(--accent));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.verse-version {
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.verse-empty {
+  justify-content: center;
+  text-align: center;
 }

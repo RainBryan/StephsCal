@@ -22,6 +22,7 @@ import f15 from "@fontsource/poppins/files/poppins-latin-700-normal.woff2?url";
 import f16 from "@fontsource/mochiy-pop-one/files/mochiy-pop-one-latin-400-normal.woff2?url";
 import f17 from "@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2?url";
 import f18 from "@fontsource/pacifico/files/pacifico-latin-400-normal.woff2?url";
+import f19 from "@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-normal.woff2?url";
 
 const FACES: Array<[family: string, url: string, weight: string]> = [
   ["Inter Variable", f0, "100 900"],
@@ -43,6 +44,7 @@ const FACES: Array<[family: string, url: string, weight: string]> = [
   ["Mochiy Pop One", f16, "400"],
   ["Patrick Hand", f17, "400"],
   ["Pacifico", f18, "400"],
+  ["Crimson Pro Variable", f19, "200 900"],
 ];
 
 let installed = false;

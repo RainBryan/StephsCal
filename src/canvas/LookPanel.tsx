@@ -1,6 +1,6 @@
 import { msg, t } from "../i18n";
 import { useState } from "react";
-import { EDGE_FRAMES, FONT_STACKS, FRAME_EDGES, FRAMES, MAX_STICKERS, type FrameEdge, STICKER_SPOTS, type Decor, type FontChoice, type Sticker, type StickerSpot } from "../settings/schema";
+import { activeCustomTheme, EDGE_FRAMES, FONT_STACKS, FRAME_EDGES, FRAMES, MAX_STICKERS, THEMES, type FrameEdge, STICKER_SPOTS, type CustomTheme, type Decor, type FontChoice, type Settings, type Sticker, type StickerSpot } from "../settings/schema";
 import { ipc } from "../lib/ipc";
 import { Select } from "../ui/Select";
 import { ColorButton } from "../ui/ColorPicker";
@@ -8,10 +8,14 @@ import { FRAME_LABELS, frameEdges } from "../widgets/decor/frames";
 import { pictureUrl } from "../widgets/decor/Decor";
 import { stickerStyle } from "../widgets/decor/stickers";
 import { StickerPicker } from "./StickerPicker";
-import { fontOptions } from "../widgets/look";
+import { fontOptions, THEME_NAMES } from "../widgets/look";
 
 interface Props {
   decor: Decor;
+  /** Your themes, offered as this widget's own. */
+  customThemes: CustomTheme[];
+  /** The Appearance look, whose theme widgets use unless they pick their own. */
+  appearanceTheme: Settings["appearance"];
   /** The Appearance font, which widgets use unless they pick their own. */
   defaultFont: FontChoice;
   accent: string;
@@ -41,7 +45,7 @@ const SPOT_LABELS: Record<StickerSpot, string> = {
 };
 
 /** Edit mode: a widget's own look. Font, frame, picture and stickers. */
-export function LookPanel({ decor, defaultFont, accent, appearanceTint, placement, onChange, onClose }: Props) {
+export function LookPanel({ decor, customThemes, appearanceTheme, defaultFont, accent, appearanceTint, placement, onChange, onClose }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
   const set = (patch: Partial<Decor>) => onChange({ ...decor, ...patch });
@@ -63,8 +67,33 @@ export function LookPanel({ decor, defaultFont, accent, appearanceTint, placemen
   };
   const changeSticker = (i: number, patch: Partial<Sticker>) => set({ stickers: decor.stickers.map((s, j) => (j === i ? { ...s, ...patch } : s)) });
 
+  const appearanceName = activeCustomTheme({ customThemes }, appearanceTheme)?.name ?? t(THEME_NAMES[appearanceTheme.theme]);
+
   return (
     <div className={`options-panel look-panel${placement}`} role="dialog" aria-label={t("Widget look")}>
+      <div className="op-field">
+        <span>{t("Theme")}</span>
+        <Select
+          tone="canvas"
+          label={t("Theme")}
+          value={decor.theme}
+          onChange={(v) => set({ theme: v })}
+          options={[
+            { value: "", label: t("Same as Appearance ({theme})", { theme: appearanceName }) },
+            ...THEMES.map((th) => ({ value: th, label: t(THEME_NAMES[th]), group: t("Built in") })),
+            ...customThemes.map((c) => ({ value: c.id, label: c.name, group: t("Your themes") })),
+          ]}
+        />
+        <div className="seg small look-card" role="group" aria-label={t("Card")}>
+          <button aria-pressed={decor.card} className={decor.card ? "on" : ""} onClick={() => set({ card: true })}>
+            {t("Card")}
+          </button>
+          <button aria-pressed={!decor.card} className={decor.card ? "" : "on"} onClick={() => set({ card: false })}>
+            {t("No card")}
+          </button>
+        </div>
+      </div>
+
       <div className="op-field">
         <span>{t("Font")}</span>
         <Select

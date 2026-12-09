@@ -4,6 +4,7 @@ StephsCal ships the Latin files of these fonts (from [Fontsource](https://fontso
 
 - **baloo-2**: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2) copyright statement(s).
 - **comfortaa**: Copyright 2011 The Comfortaa Project Authors (https://github.com/alexeiva/comfortaa), with Reserved Font Name "Comfortaa". copyright statement(s).
+- **crimson-pro**: Copyright 2018 The Crimson Pro Project Authors (https://github.com/Fonthausen/CrimsonPro) copyright statement(s).
 - **fredoka**: Copyright 2016 The Fredoka Project Authors (https://github.com/hafontia/Fredoka-One) copyright statement(s).
 - **inter**: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) copyright statement(s).
 - **merriweather**: Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name "Merriweather". Merriweather-Italic[opsz,wdth,wght].ttf: Copyright 2024 The Merriweather Project Authors (https://github.com/EbenSorkin/Merriweather4) with Reserved Font Name "Merriweather". copyright statement(s).

@@ -21,6 +21,7 @@ export const SLOT_KINDS = {
   countdown: { label: msg("Countdown"), widget: "countdown", options: {} },
   "free-time": { label: msg("Free time"), widget: "free-time", options: {} },
   birthdays: { label: msg("Birthdays"), widget: "birthdays", options: {} },
+  verse: { label: msg("Verse"), widget: "verse", options: {} },
 } as const satisfies Record<string, { label: string; widget: string; options: Record<string, number | string> }>;
 
 export type SlotKind = keyof typeof SLOT_KINDS;

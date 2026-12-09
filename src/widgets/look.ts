@@ -5,7 +5,7 @@
  */
 import { msg, t } from "../i18n";
 import type { CSSProperties } from "react";
-import { activeCustomTheme, FONT_STACKS, FONTS, type CustomTheme, type Decor, type FontGroup, type Settings, type Theme } from "../settings/schema";
+import { activeCustomTheme, FONT_STACKS, FONTS, THEMES, type CustomTheme, type Decor, type FontGroup, type Settings, type Theme } from "../settings/schema";
 
 type Appearance = Settings["appearance"];
 
@@ -136,9 +136,32 @@ export function widgetLook(a: Appearance, scale: number, x: LookExtras = {}): Wi
  * and the background tint (the widget's own from its Look panel, else the
  * Appearance one).
  */
-export function lookFor(s: Pick<Settings, "appearance" | "customThemes">, scale: number, decor?: Pick<Decor, "tint" | "tintStrength">): WidgetLook {
-  const a = s.appearance;
+export function lookFor(s: Pick<Settings, "appearance" | "customThemes">, scale: number, decor?: Partial<Pick<Decor, "tint" | "tintStrength" | "theme" | "card">>): WidgetLook {
+  let a = s.appearance;
+  let custom = activeCustomTheme(s, a);
+  // The widget's own theme (Look panel), if it picked one: built in, or one of yours.
+  const ownTheme = decor?.theme ?? "";
+  if ((THEMES as readonly string[]).includes(ownTheme)) {
+    a = { ...a, theme: ownTheme as Theme, customTheme: "" };
+    custom = undefined;
+  } else if (ownTheme) {
+    custom = s.customThemes.find((c) => c.id === ownTheme) ?? custom;
+  }
   const own = decor?.tint ?? "";
   const tint = own === "none" ? "" : own || a.tint;
-  return widgetLook(a, scale, { custom: activeCustomTheme(s, a), tint, tintStrength: decor?.tintStrength ?? a.tintStrength });
+  const look = widgetLook(a, scale, { custom, tint, tintStrength: decor?.tintStrength ?? a.tintStrength });
+  if (decor?.card === false) look.data["data-card"] = "off";
+  return look;
 }
+
+/** Built-in theme names for pickers (Appearance shows them as tiles). */
+export const THEME_NAMES: Record<Theme, string> = {
+  dark: msg("Dark"),
+  midnight: msg("Midnight"),
+  glass: msg("Glass"),
+  frost: msg("Frost"),
+  paper: msg("Paper"),
+  solid: msg("Solid color"),
+  minimal: msg("Minimal"),
+  system: msg("Match Windows"),
+};

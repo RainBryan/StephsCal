@@ -297,6 +297,8 @@ describe("general and profiles", () => {
       stickers: [{ kind: "heart", spot: "top-left", size: 3, rotate: 0 }],
       tint: "",
       tintStrength: null,
+      theme: "",
+      card: true,
     });
     // Bad values fall back; pictures must be StephsCal's own copies, never a path.
     const bad = w({ font: "comic-papyrus", frame: "barbed", frameColor: "pink", image: "C:\Users\me\secret.png", imageFade: 400, stickers: [{ kind: "../x", spot: "top-left" }, ...Array(9).fill({ kind: "bow", spot: "middle", size: 9 })] }).decor;
@@ -380,6 +382,28 @@ describe("general and profiles", () => {
     expect(m.widgets[0].decor).toMatchObject({ tint: "none", tintStrength: 5 });
     expect(migrate({ version: 20 }).appearance).toMatchObject({ tint: "", tintStrength: 30, customTheme: "" });
     expect(migrate({ version: 20 }).customThemes).toEqual([]);
+  });
+
+  it("v22: your own verses, and a widget's own theme and card", () => {
+    const m = migrate({
+      version: 21,
+      myVerses: [
+        { id: "v-abc", ref: "  1 Corinthians 13:13  (NKJV) ", text: "  And now abide\n faith, hope, love. " },
+        { id: "v-abc", ref: "Duplicate", text: "Again" },
+        { id: "v-empty", ref: "Nothing", text: "   " },
+        { id: "bad id", ref: "", text: "Broken" },
+        "nope",
+      ],
+    });
+    expect(m.myVerses).toEqual([{ id: "v-abc", ref: "1 Corinthians 13:13 (NKJV)", text: "And now abide faith, hope, love." }]);
+    expect(migrate({ version: 21 }).myVerses).toEqual([]);
+    // A widget's own theme and card: kept when valid.
+    const look = (decor: unknown) => migrate({ version: 21, widgets: [{ id: "a", type: "verse", size: "m", decor }] }).widgets[0].decor;
+    expect(look({ theme: "paper", card: false })).toMatchObject({ theme: "paper", card: false });
+    expect(look({ theme: "t-abc" })).toMatchObject({ theme: "t-abc", card: true });
+    expect(look({ theme: "neon", card: "no" })).toMatchObject({ theme: "", card: true });
+    expect(migrate({ myVerses: [{ id: "v-long", ref: "x".repeat(200), text: "y".repeat(5000) }] }).myVerses[0]).toMatchObject({ ref: "x".repeat(80) });
+    expect(migrate({ myVerses: [{ id: "v-long", ref: "", text: "y".repeat(5000) }] }).myVerses[0].text).toHaveLength(1200);
   });
 
   it("a row is as wide as its screen", () => {

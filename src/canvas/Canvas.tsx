@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useCalendars } from "../calendar/useCalendars";
 import { ipc, on, windowLabel, type CanvasInfo, type PlacementStatus, type PxRect, type WallpaperInfo } from "../lib/ipc";
-import { activePins, effectiveScale, isAutoPlaced, MAX_MY_STICKERS, MAX_PINNED_EVENTS, migrate, widgetPx, type PinnedEvent, type Settings, type WidgetInstance, type WidgetSize } from "../settings/schema";
+import { activePins, effectiveScale, isAutoPlaced, DEFAULT_DECOR, MAX_MY_STICKERS, MAX_MY_VERSES, MAX_PINNED_EVENTS, migrate, myVerseOf, widgetPx, type PinnedEvent, type Settings, type WidgetInstance, type WidgetSize } from "../settings/schema";
 import { setCanvasOrigin } from "../lib/canvasOrigin";
 import { setPause, useAnimationLevel, type Pause } from "../lib/pause";
 import { useNow } from "../lib/useNow";
@@ -15,6 +15,7 @@ import { EventPopover, PinnedEventCard } from "./EventPopover";
 import { InteractionProvider } from "../widgets/interaction";
 import { myKind, myName } from "../widgets/decor/stickers";
 import { StickerLibraryProvider, type StickerLibrary } from "./StickerPicker";
+import { newVerseId, VerseLibraryProvider, type VerseLibrary } from "../widgets/verse/library";
 import { NOTICE_MARGIN } from "../widgets/pets/behavior";
 import { canvasOrigin } from "../lib/canvasOrigin";
 import { setLanguage, t } from "../i18n";
@@ -221,6 +222,18 @@ export function Canvas() {
     },
   };
 
+  // --- Your own verses (Verse widget) --------------------------------------
+  const verseLibrary: VerseLibrary = {
+    mine: settings?.myVerses ?? [],
+    add: (ref, text) => {
+      const verse = myVerseOf({ id: newVerseId(), ref, text });
+      if (!verse) return "";
+      save((s) => ({ ...s, myVerses: [...s.myVerses, verse].slice(0, MAX_MY_VERSES) }));
+      return verse.id;
+    },
+    remove: (id) => save((s) => ({ ...s, myVerses: s.myVerses.filter((v) => v.id !== id) })),
+  };
+
   // --- A front canvas with only pets covers just their area -----------------
   // A full-monitor transparent window costs graphics memory; pets only need
   // their rows (plus a little room above for hearts and name tags). Anything
@@ -415,7 +428,18 @@ export function Canvas() {
       ...s,
       widgets: [
         ...s.widgets,
-        { id, type, monitorId: info.monitorId, x: spot.x, y: spot.y, size, locked: false, interactive: Boolean(widgetRegistry[type]?.interactive), options },
+        {
+          id,
+          type,
+          monitorId: info.monitorId,
+          x: spot.x,
+          y: spot.y,
+          size,
+          locked: false,
+          interactive: Boolean(widgetRegistry[type]?.interactive),
+          options,
+          ...(widgetRegistry[type]?.decor ? { decor: { ...DEFAULT_DECOR, ...widgetRegistry[type].decor } } : {}),
+        },
       ],
     }));
     setGalleryOpen(false);
@@ -464,6 +488,7 @@ export function Canvas() {
       <ThemeStyle settings={settings} />
       <BackdropContext.Provider value={backdrop}>
       <StickerLibraryProvider value={stickerLibrary}>
+      <VerseLibraryProvider value={verseLibrary}>
       <InteractionProvider value={{ interactive: front, openEvent: (event, anchor) => setPopover((p) => (p?.event.key === event.key ? null : { event, anchor })) }}>
       <div className="widget-layer" ref={layerRef} style={origin.x || origin.y ? { transform: `translate(${-origin.x}px, ${-origin.y}px)` } : undefined}>
         {[...widgets].sort((a, b) => Number(b.size === "row") - Number(a.size === "row")).map((w) => (
@@ -500,6 +525,7 @@ export function Canvas() {
         ))}
       </div>
       </InteractionProvider>
+      </VerseLibraryProvider>
       </StickerLibraryProvider>
       </BackdropContext.Provider>
       {popover && front && (

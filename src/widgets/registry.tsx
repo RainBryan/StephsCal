@@ -5,7 +5,7 @@
 import { msg } from "../i18n";
 import type { ComponentType } from "react";
 import type { CalendarState } from "../calendar/useCalendars";
-import type { Settings, WidgetSize } from "../settings/schema";
+import type { Decor, Settings, WidgetSize } from "../settings/schema";
 import { AgendaWidget } from "./AgendaWidget";
 import { BigDateWidget } from "./BigDateWidget";
 import { BirthdaysWidget } from "./BirthdaysWidget";
@@ -28,6 +28,8 @@ import { PetWidget } from "./pets/PetWidget";
 import { PET_ANIMALS, PET_NAMES } from "./pets/behavior";
 import { petHasArt } from "./pets/sheets";
 import { StickerWidget } from "./decor/StickerWidget";
+import { VerseWidget } from "./verse/VerseWidget";
+import { TOPIC_LABELS, VERSE_TOPICS, VERSIONS, VERSION_INFO } from "./verse/catalog";
 
 export type WidgetOptions = Record<string, string | number | boolean>;
 
@@ -38,7 +40,7 @@ export interface WidgetProps {
   options: WidgetOptions;
 }
 
-export type OptionField =
+type Field =
   | { key: string; label: string; type: "select"; choices: Array<{ value: string | number; label: string }>; default: string | number }
   | { key: string; label: string; type: "text"; placeholder?: string; default: string }
   | { key: string; label: string; type: "date"; default: string }
@@ -48,7 +50,14 @@ export type OptionField =
   /** A sticker: built in, or one of yours (picked from a grid). */
   | { key: string; label: string; type: "sticker"; default: string }
   /** An angle in degrees, -180 to 180 (a slider). */
-  | { key: string; label: string; type: "angle"; default: number };
+  | { key: string; label: string; type: "angle"; default: number }
+  /** One verse for the Verse widget, from its chosen verses (a reference or one of yours). */
+  | { key: string; label: string; type: "verse"; default: string }
+  /** Your own verses: a list to add to and remove from (settings.myVerses, not an option). */
+  | { key: string; label: string; type: "my-verses"; default: string };
+
+/** An option; `showIf` hides it unless the widget's other options call for it. */
+export type OptionField = Field & { showIf?: (values: WidgetOptions) => boolean };
 
 export interface WidgetDefinition {
   type: string;
@@ -64,6 +73,8 @@ export interface WidgetDefinition {
   interactive?: boolean;
   /** No card, background or border outside edit mode: just the content on the desktop. */
   bare?: boolean;
+  /** The look a new one starts with (changed in the Look panel like any other). */
+  decor?: Partial<Decor>;
 }
 
 const defs: WidgetDefinition[] = [
@@ -249,6 +260,71 @@ const defs: WidgetDefinition[] = [
       },
       { key: "order", label: msg("Order"), type: "select", default: "shuffle", choices: [{ value: "shuffle", label: msg("Shuffle") }, { value: "order", label: msg("By name") }] },
       { key: "fit", label: msg("Photo"), type: "select", default: "fill", choices: [{ value: "fill", label: msg("Fill the widget") }, { value: "fit", label: msg("Show all of it") }] },
+    ],
+  },
+  {
+    type: "verse",
+    name: msg("Verse"),
+    description: msg("A Bible verse that changes every day or hour, or one you keep: built-in verses in four free translations, or your own."),
+    sizes: ["s", "m", "t", "l", "w3"],
+    defaultSize: "m",
+    component: VerseWidget,
+    decor: { font: "crimson" },
+    options: [
+      {
+        key: "source",
+        label: msg("Verses"),
+        type: "select",
+        default: "love",
+        choices: [
+          { value: "all", label: msg("All topics") },
+          ...VERSE_TOPICS.map((topic) => ({ value: topic, label: TOPIC_LABELS[topic] })),
+          { value: "mine", label: msg("My verses") },
+        ],
+      },
+      { key: "myVerses", label: msg("My verses"), type: "my-verses", default: "", showIf: (o) => o.source === "mine" },
+      {
+        key: "change",
+        label: msg("New verse"),
+        type: "select",
+        default: "day",
+        choices: [
+          { value: "day", label: msg("Every day") },
+          { value: "hour", label: msg("Every hour") },
+          { value: "keep", label: msg("Keep one") },
+        ],
+      },
+      { key: "pick", label: msg("Verse"), type: "verse", default: "1CO 13:4-7", showIf: (o) => o.change === "keep" },
+      {
+        key: "show",
+        label: msg("Show"),
+        type: "select",
+        default: "both",
+        choices: [
+          { value: "both", label: msg("Verse and reference") },
+          { value: "text", label: msg("Verse only") },
+          { value: "ref", label: msg("Reference only") },
+        ],
+      },
+      {
+        key: "layout",
+        label: msg("Layout"),
+        type: "select",
+        default: "book",
+        choices: [
+          { value: "book", label: msg("Reference above") },
+          { value: "quote", label: msg("Quote with a line") },
+        ],
+        showIf: (o) => o.show === "both" || o.show === "text",
+      },
+      {
+        key: "version",
+        label: msg("Translation"),
+        type: "select",
+        default: "bsb",
+        choices: VERSIONS.map((v) => ({ value: v, label: `${VERSION_INFO[v].name} (${VERSION_INFO[v].short})` })),
+        showIf: (o) => o.source !== "mine",
+      },
     ],
   },
   {
